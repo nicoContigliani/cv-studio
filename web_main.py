@@ -18,6 +18,7 @@ from src.schema import (
 from src.similarity import SimilarityEngine
 from src.adapter import create_adapted_profile
 from src.renderer import create_renderer, CVRenderer
+from src.job_search import search_jobs
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -708,6 +709,84 @@ async def get_profiles(
         "dev_count": dev_count,
         "infra_count": infra_count
     }
+
+
+@app.get("/api/job-search")
+async def api_job_search(
+    q: str = "",
+    profile_id: str = "",
+    profile_type: str = "",
+    location: str = "Mendoza",
+    period_days: int = 30,
+    sources: str = "computrabajo,getonboard,linkedin",
+    page: int = 1,
+    page_size: int = 10,
+):
+    """Live job search (scraping) based on profile/query. Sources: computrabajo,getonboard,linkedin."""
+    if not master_profile:
+        # still allow search with query
+        profile_data = None
+    else:
+        profile_data = master_profile.model_dump(mode="json")
+
+    # If a specific generated profile is selected, use its adapted data for query hints
+    selected_profile = None
+    if profile_id:
+        generated = renderer.load_profile_json(profile_id)
+        if generated:
+            selected_profile = generated.profile_data.model_dump(mode="json")
+            profile_data = selected_profile
+
+    # If profile_type selected but no specific profile, build query hint from master + type
+    query = (q or "").strip()
+    if not query and selected_profile:
+        query = (selected_profile.get("headline") or "")
+        skills = selected_profile.get("skills") or []
+        names = [s.get("name") for s in skills if isinstance(s, dict) and s.get("name")]
+        if names:
+            query = (query + " " + " ".join(names[:3])).strip()
+    if not query and profile_type and master_profile:
+        # map type to query hint
+        type_queries = {
+            "desarrollo": "desarrollador full stack",
+            "infraestructura": "devops infraestructura sistemas",
+            "datos": "datos data analyst",
+            "seguridad": "ciberseguridad seguridad sistemas",
+            "qa": "qa testing",
+            "mobile": "mobile desarrollador",
+        }
+        query = type_queries.get(profile_type, profile_type)
+    if not query and profile_data:
+        query = (profile_data.get("headline") or "sistemas")[:80]
+
+    src_list = [s.strip() for s in (sources or "").split(",") if s.strip()]
+    if not src_list:
+        src_list = ["computrabajo", "getonboard", "linkedin"]
+
+    result = search_jobs(
+        profile=profile_data,
+        query=query,
+        location=location or "Mendoza",
+        period_days=period_days,
+        sources=src_list,
+        page=page,
+        page_size=page_size,
+    )
+    # attach profile options for UI convenience
+    prof_options = []
+    for e in profile_index.entries:
+        prof_options.append({"id": e.id, "label": f"{e.job_title} ({e.company})", "type": ""})
+    result["profile_options"] = prof_options
+    result["profile_types"] = [
+        {"value": "desarrollo", "label": "Desarrollo"},
+        {"value": "infraestructura", "label": "Infraestructura / DevOps"},
+        {"value": "datos", "label": "Datos / IA"},
+        {"value": "seguridad", "label": "Seguridad"},
+        {"value": "qa", "label": "QA / Testing"},
+        {"value": "mobile", "label": "Mobile"},
+        {"value": "otro", "label": "Otro"},
+    ]
+    return result
 
 
 @app.get("/api/jobs")
