@@ -1,0 +1,134 @@
+{
+  "entries": [
+    {
+      "id": "empresa-no-especific-practicante-de-ingen-20261124",
+      "job_title": "Practicante de Ingeniería de Sistemas o carreras afines - VCSOFT",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.04498491557010547,
+      "created_at": "2026-12-17",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-practicante-de-ingen-20261124.json",
+      "keywords_hash": "4962bb49d651eb68",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "base4-security-cybersoc-analyst-20261124",
+      "job_title": "CyberSOC Analyst",
+      "company": "BASE4 Security",
+      "similarity_score": 0.10534505581983299,
+      "created_at": "2026-12-16",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/base4-security-cybersoc-analyst-20261124.json",
+      "keywords_hash": "971a40964f73b8ed",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-securetech--20261124",
+      "job_title": "Empresa: SecureTech Solutions",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.11696210000740151,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-securetech--20261124.json",
+      "keywords_hash": "9f42b8d2a16dd6a5",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-infracloud--20261124",
+      "job_title": "Empresa: InfraCloud Systems",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.13413543532870098,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-infracloud--20261124.json",
+      "keywords_hash": "3ffbc0b8655a4db9",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-instituto-t-20261124",
+      "job_title": "Empresa: Instituto Tecnológico Superior / Universidad Nacional",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.22740237427893595,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-instituto-t-20261124.json",
+      "keywords_hash": "861dbee6ed829c21",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-grupo-empre-20261124",
+      "job_title": "Empresa: Grupo Empresarial / Consultora de Gestión",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.1631904717403195,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-grupo-empre-20261124.json",
+      "keywords_hash": "dc1250afb3f9e450",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-techstartup-20261124",
+      "job_title": "Empresa: TechStartup / Agencia Digital",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.3601809459898028,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-techstartup-20261124.json",
+      "keywords_hash": "9000281a9fec0de4",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-platform-en-20261124",
+      "job_title": "Empresa: Platform Engineering Team / Scale-up",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.0943929646151473,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-platform-en-20261124.json",
+      "keywords_hash": "6b4a1bee03cba57a",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-data-analyt-20261124",
+      "job_title": "Empresa: Data Analytics / AI Startup",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.05819526009452294,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-data-analyt-20261124.json",
+      "keywords_hash": "56383ceab46dfe15",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "empresa-no-especific-empresa:-data-analyt-20261124",
+      "job_title": "Empresa: Data Analytics / AI Startup",
+      "company": "Empresa no especificada",
+      "similarity_score": 0.05826649996551758,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/empresa-no-especific-empresa:-data-analyt-20261124.json",
+      "keywords_hash": "56383ceab46dfe15",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "sportclub-oficial-full-stack-developer-20261124",
+      "job_title": "Full Stack Developer Ssr - SportClub Oficial",
+      "company": "SportClub Oficial",
+      "similarity_score": 0.31535118776025745,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/sportclub-oficial-full-stack-developer-20261124.json",
+      "keywords_hash": "8476eef01f9d9435",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "sportclub-oficial-full-stack-developer-20261124",
+      "job_title": "Full Stack Developer Ssr - SportClub Oficial",
+      "company": "SportClub Oficial",
+      "similarity_score": 0.31535118776025745,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/sportclub-oficial-full-stack-developer-20261124.json",
+      "keywords_hash": "8476eef01f9d9435",
+      "master_version": "1.0.0"
+    },
+    {
+      "id": "sportclub-oficial-full-stack-developer-20261124",
+      "job_title": "Full Stack Developer Ssr - SportClub Oficial",
+      "company": "SportClub Oficial",
+      "similarity_score": 0.31535118776025745,
+      "created_at": "2026-11-24",
+      "profile_path": "/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/profiles/sportclub-oficial-full-stack-developer-20261124.json",
+      "keywords_hash": "8476eef01f9d9435",
+      "master_version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CamalJobs Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #2b6cb0;
+            --primary-dark: #1e4d8c;
+            --primary-light: #ebf8ff;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #1a202c;
+            --text-muted: #718096;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.2s ease;
+            --dev-color: #2b6cb0;
+            --infra-color: #38a169;
+            --data-color: #805ad5;
+            --mobile-color: #dd6b20;
+            --security-color: #c53030;
+            --qa-color: #319795;
+            --other-color: #718096;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .logo h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .logo span {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-section {
+            margin-bottom: 24px;
+        }
+        
+        .nav-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding: 0 8px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .nav-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        
+        .profile-summary {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+            margin: 0 auto 12px;
+            overflow: hidden;
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-name {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .profile-role {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        /* Main Content */
+        .main {
+            padding: 32px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .header h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-info {
+            background: #0ea5e9;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #0284c7;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c53030;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        .btn-xs {
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        
+        .stat-icon.primary { background: var(--primary-light); color: var(--primary); }
+        .stat-icon.success { background: #f0fff4; color: var(--success); }
+        .stat-icon.warning { background: #fffaf0; color: var(--warning); }
+        .stat-icon.infra { background: #f0fff4; color: var(--infra-color); }
+        .stat-icon.data { background: #faf5ff; color: var(--data-color); }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+        }
+        .card-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+        .card-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+        .quick-steps { display: flex; flex-direction: column; gap: 12px; }
+        .quick-step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); }
+        .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+        .step-hint { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--text-muted); }
+        .status-pill strong { color: var(--text); }
+        
+        /* Filters Bar */
+        .filters-bar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .filter-select, .filter-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 12px;
+            font-family: inherit;
+            background: var(--card);
+            color: var(--text);
+            min-width: 140px;
+        }
+        
+        .filter-select:focus, .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: var(--primary-light);
+            border: 1px solid #bee3f8;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-chip:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .filter-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .filter-chip.dev { background: #ebf8ff; border-color: #bee3f8; color: var(--dev-color); }
+        .filter-chip.dev.active { background: var(--dev-color); color: white; }
+        .filter-chip.infra { background: #f0fff4; border-color: #c6f6d5; color: var(--infra-color); }
+        .filter-chip.infra.active { background: var(--infra-color); color: white; }
+        .filter-chip.data { background: #faf5ff; border-color: #e9d8fd; color: var(--data-color); }
+        .filter-chip.data.active { background: var(--data-color); color: white; }
+        .filter-chip.mobile { background: #fffaf0; border-color: #fbd38d; color: var(--mobile-color); }
+        .filter-chip.mobile.active { background: var(--mobile-color); color: white; }
+        .filter-chip.security { background: #fff5f5; border-color: #fc8181; color: var(--security-color); }
+        .filter-chip.security.active { background: var(--security-color); color: white; }
+        .filter-chip.qa { background: #e6fffa; border-color: #81e6d9; color: var(--qa-color); }
+        .filter-chip.qa.active { background: var(--qa-color); color: white; }
+        .filter-chip.other { background: #edf2f7; border-color: #cbd5e0; color: var(--other-color); }
+        .filter-chip.other.active { background: var(--other-color); color: white; }
+        
+        .clear-filters {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .tab:hover {
+            color: var(--text);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px 2px 0 0;
+        }
+        
+        .tab-panel {
+            display: none;
+        }
+        
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Profile List */
+        .profile-list {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        
+        .profile-table-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 1fr auto;
+            gap: 16px;
+            padding: 12px 20px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .profile-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 1fr auto;
+            gap: 16px;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+        
+        .profile-item:hover {
+            background: var(--bg);
+        }
+        
+        .profile-item.hidden {
+            display: none;
+        }
+        
+        .profile-main {
+            min-width: 0;
+        }
+        
+        .profile-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        
+        .profile-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text);
+        }
+        
+        .profile-company {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .profile-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .profile-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        
+        .profile-similarity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .similarity-bar {
+            width: 80px;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .similarity-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .similarity-fill.high { background: var(--success); }
+        .similarity-fill.medium { background: var(--warning); }
+        .similarity-fill.low { background: var(--danger); }
+        
+        .similarity-text {
+            font-size: 12px;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: right;
+        }
+        
+        .profile-date {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        
+        .profile-seniority {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: capitalize;
+            justify-content: center;
+        }
+        
+        .profile-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .status-badge.cached { background: #f0fff4; color: var(--success); }
+        .status-badge.new { background: #ebf8ff; color: var(--primary); }
+        
+        .profile-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .profile-actions .btn-lang {
+            min-width: 52px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        
+        .pagination-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-right: 16px;
+        }
+        
+        .pagination-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--card);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .pagination-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        .pagination-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .pagination-ellipsis {
+            color: var(--text-muted);
+            padding: 0 4px;
+        }
+        
+        .page-size-select {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 12px;
+            background: var(--card);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.95);
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .toast {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+        
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.warning { border-left: 4px solid var(--warning); }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .toast-icon { flex-shrink: 0; }
+        .toast-message { flex: 1; font-size: 13px; }
+        .toast-close { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+        
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 16px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+        
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                z-index: 100;
+                transition: left 0.3s ease;
+                box-shadow: var(--shadow-lg);
+            }
+            
+            .sidebar.open {
+                left: 0;
+            }
+            
+            .main {
+                padding: 20px;
+            }
+            
+            .profile-table-header {
+                display: none;
+            }
+            
+            .profile-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 16px;
+            }
+            
+            .profile-main {
+                order: 1;
+            }
+            
+            .profile-meta-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                order: 2;
+            }
+            
+            .profile-similarity {
+                justify-content: flex-start;
+            }
+            
+            .profile-actions {
+                width: 100%;
+                justify-content: stretch;
+                order: 3;
+            }
+            
+            .profile-actions .btn {
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-chips {
+                min-width: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-meta-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">📄</div>
+                <div>
+                    <h1>CamalJobs</h1>
+                    <span>Dashboard</span>
+                </div>
+            </div>
+            
+            <nav>
+                <div class="nav-section">
+                    <div class="nav-label">Principal</div>
+                    <button class="nav-item active" data-tab="dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        Dashboard
+                    </button>
+                    <button class="nav-item" data-tab="profiles">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Perfiles Generados
+                    </button>
+                    <button class="nav-item" data-tab="jobs">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+                        </svg>
+                        Empleos
+                    </button>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-label">Configuración</div>
+                    <button class="nav-item" data-tab="profile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Perfil Maestro
+                    </button>
+                    <button class="nav-item" data-tab="offer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        Oferta Actual
+                    </button>
+                </div>
+            </nav>
+            
+            <div class="profile-summary">
+                {% if profile %}
+                <div class="profile-avatar" id="sidebarAvatar">
+                    {% if profile.photo_path %}
+                    <img src="{{ profile.photo_path if profile.photo_path.startswith('http') or profile.photo_path.startswith('/') else '/assets/' ~ profile.photo_path }}" alt="Foto">
+                    {% else %}
+                    {{ profile.full_name[:2].upper() }}
+                    {% endif %}
+                </div>
+                <div class="profile-name">{{ profile.full_name }}</div>
+                <div class="profile-role">{{ profile.headline[:30] }}{% if profile.headline|length > 30 %}...{% endif %}</div>
+                {% else %}
+                <div class="profile-avatar">👤</div>
+                <div class="profile-name">Sin configurar</div>
+                <div class="profile-role">Ve a Perfil Maestro</div>
+                {% endif %}
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main">
+            <header class="header">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div>
+                    <button class="btn btn-primary" id="menuToggle" style="display:none;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                        Menú
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Dashboard Tab -->
+            <div class="tab-panel active" id="panel-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="stat-value" id="statProfiles">{{ total_profiles }}</div>
+                        <div class="stat-label">Perfiles generados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="stat-value" id="statSkills">{{ profile.skills|length if profile else 0 }}</div>
+                        <div class="stat-label">Skills en perfil</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                        <div class="stat-value" id="statExperience">{{ profile.experience|length if profile else 0 }}</div>
+                        <div class="stat-label">Experiencias</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <div class="stat-value" id="statLastUpdate" style="font-size:18px;">{{ profile.updated_at if profile else 'N/A' }}</div>
+                        <div class="stat-label">Última actualización</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3 class="card-title">Flujo rápido</h3>
+                        <p class="card-subtitle">Genera un CV adaptado y descárgalo en español o inglés desde el mismo perfil.</p>
+                        <div class="quick-steps">
+                            <div class="quick-step"><span class="step-num">1</span><div><strong>Pega la oferta</strong><div class="step-hint">En la pestaña Oferta, pega el texto completo.</div></div></div>
+                            <div class="quick-step"><span class="step-num">2</span><div><strong>Elige idioma y genera</strong><div class="step-hint">Selecciona ES o EN; el sistema adapta y cachea.</div></div></div>
+                            <div class="quick-step"><span class="step-num">3</span><div><strong>Descarga en ambos idiomas</strong><div class="step-hint">En Perfiles usa <strong>ES ↓</strong> o <strong>EN ↓</strong>.</div></div></div>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
+                            <button class="btn btn-primary" onclick="switchTab('offer')">Pegar oferta y generar</button>
+                            <button class="btn btn-secondary" onclick="switchTab('profiles')">Ver perfiles</button>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 class="card-title">Última oferta analizada</h3>
+                        <div id="lastOfferInfo">
+                            {% if profile %}
+                            <p style="color: var(--text-muted); font-size: 13px;">No hay análisis reciente. Pega una oferta y usa <strong>Analizar</strong> o <strong>Auto-generar</strong>.</p>
+                            {% else %}
+                            <p style="color: var(--text-muted); font-size: 13px;">Configura tu perfil maestro primero.</p>
+                            {% endif %}
+                        </div>
+                        <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+                            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Estado del perfil</div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <span class="status-pill">Skills: <strong id="statSkills2">{{ profile.skills|length if profile else 0 }}</strong></span>
+                                <span class="status-pill">Experiencias: <strong id="statExperience2">{{ profile.experience|length if profile else 0 }}</strong></span>
+                                <span class="status-pill">Dev: <strong id="statDevProfiles">{{ dev_count }}</strong></span>
+                                <span class="status-pill">Infra/Datos: <strong id="statInfraProfiles">{{ infra_count }}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profiles Tab -->
+            <div class="tab-panel" id="panel-profiles">
+                <!-- Filters Bar -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <span class="filter-label">Buscar:</span>
+                        <input type="text" class="filter-input" id="searchInput" placeholder="Título, empresa, tecnologías..." oninput="applyFilters()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <span class="filter-label">Tipo:</span>
+                        <select class="filter-select" id="typeFilter" onchange="applyFilters()">
+                            <option value="">Todos los tipos</option>
+                            <option value="desarrollo">💻 Desarrollo</option>
+                            <option value="infraestructura">☁️ Infraestructura</option>
+                            <option value="datos">📊 Datos / IA</option>
+                            <option value="mobile">📱 Mobile</option>
+                            <option value="seguridad">🔒 Seguridad</option>
+                            <option value="qa">🧪 QA / Testing</option>
+                            <option value="otro">📦 Otros</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <span class="filter-label">Similitud:</span>
+                        <select class="filter-select" id="similarityFilter" onchange="applyFilters()">
+                            <option value="">Todas</option>
+                            <option value="high">🟢 Alta (≥70%)</option>
+                            <option value="medium">🟡 Media (40-69%)</option>
+                            <option value="low">🔴 Baja (<40%)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <span class="filter-label">Seniority:</span>
+                        <select class="filter-select" id="seniorityFilter" onchange="applyFilters()">
+                            <option value="">Todos</option>
+                            <option value="Junior">Junior</option>
+                            <option value="Semi-Senior">Semi-Senior</option>
+                            <option value="Senior">Senior</option>
+                            <option value="Lead">Lead</option>
+                            <option value="Principal">Principal</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-chips" id="typeChips">
+                        <span class="filter-chip dev" data-type="desarrollo" onclick="toggleChip(this)">💻 Desarrollo</span>
+                        <span class="filter-chip infra" data-type="infraestructura" onclick="toggleChip(this)">☁️ Infraestructura</span>
+                        <span class="filter-chip data" data-type="datos" onclick="toggleChip(this)">📊 Datos / IA</span>
+                        <span class="filter-chip mobile" data-type="mobile" onclick="toggleChip(this)">📱 Mobile</span>
+                        <span class="filter-chip security" data-type="seguridad" onclick="toggleChip(this)">🔒 Seguridad</span>
+                        <span class="filter-chip qa" data-type="qa" onclick="toggleChip(this)">🧪 QA / Testing</span>
+                        <span class="filter-chip other" data-type="otro" onclick="toggleChip(this)">📦 Otros</span>
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-sm clear-filters" onclick="clearFilters()">Limpiar filtros</button>
+                </div>
+                
+                <div class="profile-list" id="profilesList">
+                    {% if entries %}
+                        <div class="profile-table-header">
+                            <div>Puesto / Empresa</div>
+                            <div>Similitud</div>
+                            <div>Fecha</div>
+                            <div>Seniority</div>
+                            <div>Estado</div>
+                            <div>Acciones</div>
+                        </div>
+                        {% for entry in entries %}
+                        <div class="profile-item" data-id="{{ entry.id }}" data-type="{{ entry.profile_type }}" data-similarity="{{ entry.similarity_score }}" data-seniority="{{ entry.seniority }}" data-date="{{ entry.created_at }}">
+                            <div class="profile-main">
+                                <div class="profile-title-row">
+                                    <span class="profile-title">{{ entry.job_title }}</span>
+                                    <span class="profile-company">@ {{ entry.company }}</span>
+                                    <span class="profile-type-badge type-{{ entry.profile_type }}">{{ entry.profile_type_label }}</span>
+                                </div>
+                                <div class="profile-meta">
+                                    {% if entry.matched_keywords %}
+                                    <span>✓ {{ entry.matched_keywords|length }} coinciden</span>
+                                    {% endif %}
+                                    {% if entry.missing_keywords %}
+                                    <span>✗ {{ entry.missing_keywords|length }} faltantes</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="profile-similarity">
+                                <div class="similarity-bar">
+                                    <div class="similarity-fill {% if entry.similarity_score >= 0.7 %}high{% elif entry.similarity_score >= 0.4 %}medium{% else %}low{% endif %}" style="width: {{ entry.similarity_score * 100 }}%"></div>
+                                </div>
+                                <span class="similarity-text">{{ "%.1f"|format(entry.similarity_score * 100) }}%</span>
+                            </div>
+                            <div class="profile-date">{{ entry.created_at }}</div>
+                            <div class="profile-seniority">{{ entry.seniority }}</div>
+                            <div class="profile-status">
+                                <span class="status-badge {% if entry.from_cache %}cached{% else %}new{% endif %}">
+                                    {% if entry.from_cache %}⚡ Caché{% else %}✨ Nuevo{% endif %}
+                                </span>
+                            </div>
+                            <div class="profile-actions">
+                                <button class="btn btn-secondary btn-sm" onclick="previewProfile('{{ entry.id }}')" title="Ver HTML">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    HTML
+                                </button>
+                                <button class="btn btn-primary btn-sm btn-lang" onclick="downloadPDF('{{ entry.id }}', 'es')" title="Descargar PDF en Español">ES ↓</button>
+                                <button class="btn btn-info btn-sm btn-lang" onclick="downloadPDF('{{ entry.id }}', 'en')" title="Descargar PDF en Inglés">EN ↓</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteProfile('{{ entry.id }}')" title="Eliminar">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <h3>No hay perfiles generados</h3>
+                            <p>Analiza una oferta y genera tu primer CV adaptado</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <span class="pagination-info" id="paginationInfo">Mostrando 0 de 0</span>
+                    <button class="pagination-btn" id="prevPage" onclick="changePage(-1)" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div id="pageNumbers"></div>
+                    <button class="pagination-btn" id="nextPage" onclick="changePage(1)" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                    <select class="page-size-select" id="pageSize" onchange="changePageSize(this.value)">
+                        <option value="10">10 por página</option>
+                        <option value="20" selected>20 por página</option>
+                        <option value="50">50 por página</option>
+                        <option value="100">100 por página</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Profile Tab -->
+            <div class="tab-panel" id="panel-profile">
+                <div class="stat-card" style="max-width: 800px;">
+                    <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--text);">Perfil Maestro</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-input" id="pfull_name" value="{{ profile.full_name if profile else '' }}" placeholder="Tu Nombre Completo">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Headline (Título profesional)</label>
+                            <input type="text" class="form-input" id="pheadline" value="{{ profile.headline if profile else '' }}" placeholder="Full-Stack Semi-Senior | Infra Junior Avanzado | Seguridad Junior">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Seniority principal</label>
+                            <select class="form-select" id="ptarget_seniority">
+                                {% set current_seniority = profile.target_seniority.value if profile and profile.target_seniority else 'Semi-Senior' %}
+                                <option value="Junior" {% if current_seniority == 'Junior' %}selected{% endif %}>Junior</option>
+                                <option value="Semi-Senior" {% if current_seniority == 'Semi-Senior' %}selected{% endif %}>Semi-Senior</option>
+                                <option value="Senior" {% if current_seniority == 'Senior' %}selected{% endif %}>Senior</option>
+                                <option value="Lead" {% if current_seniority == 'Lead' %}selected{% endif %}>Lead</option>
+                                <option value="Principal" {% if current_seniority == 'Principal' %}selected{% endif %}>Principal</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Resumen Profesional</label>
+                        <textarea class="form-textarea" id="psummary" placeholder="Tu resumen...">{{ profile.summary if profile else '' }}</textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" id="pemail" value="{{ profile.contact.email if profile else '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" class="form-input" id="pphone" value="{{ profile.contact.phone if profile else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">LinkedIn</label>
+                            <input type="url" class="form-input" id="plinkedin" value="{{ profile.contact.linkedin if profile else '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">GitHub</label>
+                            <input type="url" class="form-input" id="pgithub" value="{{ profile.contact.github if profile else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Portfolio</label>
+                            <input type="url" class="form-input" id="pportfolio" value="{{ profile.contact.portfolio if profile else '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ubicación</label>
+                            <input type="text" class="form-input" id="plocation" value="{{ profile.contact.location if profile else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Foto de Perfil</label>
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div class="profile-avatar" style="width: 64px; height: 64px;" id="profileAvatarPreview">
+                                {% if profile and profile.photo_path %}
+                                <img src="/assets/{{ profile.photo_path }}" alt="Foto">
+                                {% else %}
+                                {{ profile.full_name[:2].upper() if profile else '👤' }}
+                                {% endif %}
+                            </div>
+                            <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="uploadPhoto(this)">
+                            <button class="btn btn-secondary" onclick="document.getElementById('photoInput').click()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                Subir Foto
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" onclick="saveProfile()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Guardar Perfil
+                        </button>
+                        <button class="btn btn-secondary" onclick="validateProfile()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Validar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Offer Tab -->
+            <div class="tab-panel" id="panel-offer">
+                <div class="stat-card" style="max-width: 900px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="font-size: 16px; font-weight: 600; color: var(--text);">Oferta Laboral</h3>
+                        <button class="btn btn-primary" onclick="analyzeOffer()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            Analizar
+                        </button>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Título del Puesto *</label>
+                            <input type="text" class="form-input" id="oTitle" placeholder="IAM Cybersecurity Analyst JR">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Empresa *</label>
+                            <input type="text" class="form-input" id="oCompany" placeholder="Naranja X">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Descripción Completa *</label>
+                        <textarea class="form-textarea" id="oDescription" placeholder="Pega aquí la descripción completa de la oferta..." style="min-height: 200px;"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Requisitos</label>
+                            <textarea class="form-textarea" id="oRequirements" placeholder="Requisitos técnicos y experiencia..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Responsabilidades</label>
+                            <textarea class="form-textarea" id="oResponsibilities" placeholder="Qué harás en el día a día..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ubicación</label>
+                            <input type="text" class="form-input" id="oLocation" placeholder="Córdoba, Argentina">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Modalidad</label>
+                            <select class="form-select" id="oModality">
+                                <option value="Híbrido">Híbrido</option>
+                                <option value="Remoto">Remoto</option>
+                                <option value="Presencial">Presencial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tipo Contrato</label>
+                            <select class="form-select" id="oEmploymentType">
+                                <option value="Tiempo completo">Tiempo completo</option>
+                                <option value="Medio tiempo">Medio tiempo</option>
+                                <option value="Contrato">Contrato</option>
+                                <option value="Freelance">Freelance</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Seniority</label>
+                            <select class="form-select" id="oSeniority">
+                                <option value="">No especificado</option>
+                                <option value="Junior">Junior</option>
+                                <option value="Semi-Senior" selected>Semi-Senior</option>
+                                <option value="Senior">Senior</option>
+                                <option value="Lead">Lead</option>
+                                <option value="Principal">Principal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Rango Salarial</label>
+                            <input type="text" class="form-input" id="oSalary" placeholder="70-90K EUR">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tecnologías (separadas por comas)</label>
+                        <input type="text" class="form-input" id="oTechnologies" placeholder="AWS, Azure, Python, Docker, Kubernetes, OAuth, SAML">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nice to have (separadas por comas)</label>
+                        <input type="text" class="form-input" id="oNiceToHave" placeholder="Entra ID DS, AWS Well-Architected, Agentes IA">
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" onclick="saveOffer()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Guardar Oferta
+                        </button>
+                        <button class="btn btn-secondary" onclick="loadOfferFromFile()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Cargar de data/job_offer.txt
+                        </button>
+                    </div>
+                    
+                    <!-- Analysis Result -->
+                    <div id="analysisResult" style="display:none; margin-top: 24px; padding: 20px; background: var(--primary-light); border-radius: var(--radius); border: 1px solid var(--primary);">
+                        <h4 style="font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 12px;">Resultado del Análisis</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <div style="text-align: center; padding: 16px; background: var(--card); border-radius: var(--radius);">
+                                <div id="simScore" style="font-size: 32px; font-weight: 700; color: var(--primary);">0%</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Similitud</div>
+                            </div>
+                            <div style="text-align: center; padding: 16px; background: var(--card); border-radius: var(--radius);">
+                                <div id="matchedCount" style="font-size: 32px; font-weight: 700; color: var(--success);">0</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Keywords OK</div>
+                            </div>
+                            <div style="text-align: center; padding: 16px; background: var(--card); border-radius: var(--radius);">
+                                <div id="missingCount" style="font-size: 32px; font-weight: 700; color: var(--danger);">0</div>
+                                <div style="font-size: 12px; color: var(--text-muted);">Keywords Faltantes</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <div>
+                                <div style="font-size: 12px; font-weight: 600; color: var(--success); margin-bottom: 8px;">Coinciden (✓)</div>
+                                <div id="matchedList" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                            </div>
+                            <div>
+                                <div style="font-size: 12px; font-weight: 600; color: var(--danger); margin-bottom: 8px;">Faltantes (✗)</div>
+                                <div id="missingList" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                            </div>
+                        </div>
+                        
+                        <div id="generateSection" style="display: none;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 12px; cursor: pointer;">
+                                <input type="checkbox" id="useCached" checked>
+                                Usar caché si existe (≥75% similitud)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 12px; cursor: pointer;">
+                                <input type="checkbox" id="photoEnabled" checked>
+                                Incluir foto en CV
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 12px;">
+                                Idioma del CV:
+                                <select id="langSelect" style="padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px;">
+                                    <option value="es" selected>Español</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </label>
+                            <button class="btn btn-primary" onclick="autoGenerate()" style="width: 100%;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M18 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/><polyline points="16 17 12 21 8 17"/></svg>
+                                Auto-generar CV + PDF (analiza + genera)
+                            </button>
+                            <button class="btn btn-secondary" onclick="generateCV()" style="width: 100%; margin-top: 8px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M18 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/><polyline points="16 17 12 21 8 17"/></svg>
+                                Generar CV Adaptado + PDF (paso a paso)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Jobs Tab -->
+            <div class="tab-panel" id="panel-jobs">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Actualizar ofertas con Kilo</h2>
+                        <p class="card-subtitle">Copiá el prompt y pegalo en Kilo (o usá /scrape-jobs) para que busque ofertas reales y las agregue.</p>
+                    </div>
+                    <div class="card-body">
+                        <textarea id="scrapePrompt" readonly style="width:100%;min-height:120px;font-family:monospace;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:6px;">Buscá ofertas laborales REALES y vigentes para mi perfil en data/master_profile.json (Full-Stack, Frontend, Backend, Infra/Redes, Ciberseguridad, Docencia). Priorizá remotas o presenciales en Mendoza. Fuentes: LinkedIn, Indeed, Bumeran, ZonaJobs, Computrabajo, GetOnBoard, freehire, JobBank, LatoJobs, Kickstart, portales universitarios. Solo ofertas reales/vigentes con URL directa. No duplicar por URL ni por (título+empresa). Agregá cada una nueva a data/jobs.json con campos: id, title, company, location, modality, profile, url, source, posted, seniority. Validá JSON al final y resumí agregadas/omitidas.</textarea>
+                        <div style="margin-top:8px;display:flex;gap:8px;">
+                            <button class="btn btn-secondary" onclick="navigator.clipboard.writeText(document.getElementById('scrapePrompt').value); showToast('Prompt copiado','success')">Copiar prompt</button>
+                            <span style="font-size:12px;color:var(--text-muted);align-self:center;">Comando disponible: /scrape-jobs</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Empleos encontrados</h2>
+                        <p class="card-subtitle">Ofertas reales (remotas o en Mendoza) para tus perfiles</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="filters-row" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+                            <input type="text" id="jobsSearch" placeholder="Buscar título/empresa..." style="flex:1;min-width:180px;padding:8px;border:1px solid var(--border);border-radius:6px;">
+                            <select id="jobsProfile" style="padding:8px;border:1px solid var(--border);border-radius:6px;">
+                                <option value="">Todos los perfiles</option>
+                            </select>
+                            <select id="jobsModality" style="padding:8px;border:1px solid var(--border);border-radius:6px;">
+                                <option value="">Todas las modalidades</option>
+                            </select>
+                            <select id="jobsPageSize" style="padding:8px;border:1px solid var(--border);border-radius:6px;">
+                                <option value="10">10 por página</option>
+                                <option value="15" selected>15 por página</option>
+                                <option value="25">25 por página</option>
+                            </select>
+                        </div>
+                        <div id="jobsTableWrap" style="overflow-x:auto;">
+                            <table style="width:100%;border-collapse:collapse;">
+                                <thead>
+                                    <tr style="text-align:left;border-bottom:1px solid var(--border);">
+                                        <th style="padding:8px;">Puesto</th>
+                                        <th style="padding:8px;">Empresa</th>
+                                        <th style="padding:8px;">Ubicación</th>
+                                        <th style="padding:8px;">Modalidad</th>
+                                        <th style="padding:8px;">Perfil</th>
+                                        <th style="padding:8px;">Seniority</th>
+                                        <th style="padding:8px;">Fuente</th>
+                                        <th style="padding:8px;">URL</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jobsTbody"></tbody>
+                            </table>
+                        </div>
+                        <div id="jobsEmpty" style="display:none;padding:20px;text-align:center;color:var(--text-muted);">Sin resultados</div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
+                            <span id="jobsInfo" style="font-size:13px;color:var(--text-muted);"></span>
+                            <div style="display:flex;gap:8px;">
+                                <button class="btn btn-secondary" id="jobsPrev">Anterior</button>
+                                <button class="btn btn-secondary" id="jobsNext">Siguiente</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <script>
+        // State
+        let currentTab = 'dashboard';
+        let analysisData = null;
+        let allProfiles = [];
+        let filteredProfiles = [];
+        let currentPage = 1;
+        let pageSize = 20;
+        let activeTypeChips = new Set();
+        
+        // Jobs state
+        let allJobs = [];
+        let filteredJobs = [];
+        let jobsPage = 1;
+        let jobsPageSize = 15;
+        let jobsTotalPages = 1;
+        
+        // DOM Elements
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const tabs = document.querySelectorAll('.nav-item[data-tab]');
+        const panels = document.querySelectorAll('.tab-panel');
+        
+        // Type detection keywords
+        const TYPE_KEYWORDS = {
+            desarrollo: ['developer', 'desarrollador', 'fullstack', 'full-stack', 'frontend', 'backend', 'programador', 'software engineer', 'web developer', 'react', 'vue', 'angular', 'node', 'python', 'java', 'php', 'laravel', 'django', 'spring', 'nestjs', 'express', 'next.js', 'nextjs'],
+            infraestructura: ['devops', 'sre', 'infraestructura', 'infrastructure', 'cloud', 'aws', 'azure', 'gcp', 'kubernetes', 'docker', 'terraform', 'ansible', 'ci/cd', 'jenkins', 'gitlab', 'github actions', 'linux', 'sysadmin', 'system admin', 'platform engineer'],
+            datos: ['data', 'datos', 'machine learning', 'ml', 'ai', 'inteligencia artificial', 'data scientist', 'data engineer', 'analytics', 'big data', 'spark', 'hadoop', 'sql', 'nosql', 'mongodb', 'postgresql', 'data analyst', 'business intelligence', 'bi', 'etl'],
+            mobile: ['mobile', 'móvil', 'ios', 'android', 'flutter', 'react native', 'swift', 'kotlin', 'xamarin', 'ionic', 'app developer', 'aplicaciones móviles'],
+            seguridad: ['security', 'seguridad', 'cybersecurity', 'ciberseguridad', 'pentest', 'ethical hacker', 'iam', 'identity', 'access management', 'soc', 'siem', 'vulnerability', 'compliance', 'iso 27001'],
+            qa: ['qa', 'quality assurance', 'testing', 'tester', 'test engineer', 'automation', 'selenium', 'cypress', 'playwright', 'jest', 'pytest', 'junit', 'quality engineer']
+        };
+        
+        function detectProfileType(title, company, description = '') {
+            const text = (title + ' ' + company + ' ' + description).toLowerCase();
+            let scores = {};
+            for (const [type, keywords] of Object.entries(TYPE_KEYWORDS)) {
+                scores[type] = keywords.filter(k => text.includes(k)).length;
+            }
+            const maxType = Object.entries(scores).reduce((a, b) => scores[a[0]] > scores[b[0]] ? a : b);
+            return scores[maxType[0]] > 0 ? maxType[0] : 'otro';
+        }
+        
+        const TYPE_LABELS = {
+            desarrollo: '💻 Desarrollo',
+            infraestructura: '☁️ Infraestructura',
+            datos: '📊 Datos / IA',
+            mobile: '📱 Mobile',
+            seguridad: '🔒 Seguridad',
+            qa: '🧪 QA / Testing',
+            otro: '📦 Otros'
+        };
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProfilesData();
+            loadOfferFromFile();
+            loadAnalysisIfExists();
+            loadJobsData();
+            setupJobsUI();
+        });
+        
+        async function loadProfilesData() {
+            try {
+                const response = await fetch('/api/profiles');
+                const data = await response.json();
+                allProfiles = data.entries.map(entry => ({
+                    ...entry,
+                    profile_type: entry.profile_type || detectProfileType(entry.job_title, entry.company),
+                    profile_type_label: TYPE_LABELS[entry.profile_type || detectProfileType(entry.job_title, entry.company)] || TYPE_LABELS.otro,
+                    from_cache: entry.from_cache || false
+                }));
+                filteredProfiles = [...allProfiles];
+                updateStats();
+                renderProfiles();
+                renderPagination();
+            } catch (e) {
+                console.error('Error loading profiles:', e);
+            }
+        }
+        
+        function updateStats() {
+            const devCount = allProfiles.filter(p => p.profile_type === 'desarrollo').length;
+            const infraCount = allProfiles.filter(p => p.profile_type === 'infraestructura').length;
+            document.getElementById('statDevProfiles').textContent = devCount;
+            document.getElementById('statInfraProfiles').textContent = infraCount;
+        }
+        
+        function renderProfiles() {
+            const container = document.getElementById('profilesList');
+            const start = (currentPage - 1) * pageSize;
+            const end = start + pageSize;
+            const pageProfiles = filteredProfiles.slice(start, end);
+            
+            if (pageProfiles.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <h3>No hay perfiles que coincidan</h3>
+                        <p>Ajusta los filtros o genera un nuevo perfil</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = `
+                <div class="profile-table-header">
+                    <div>Puesto / Empresa</div>
+                    <div>Similitud</div>
+                    <div>Fecha</div>
+                    <div>Seniority</div>
+                    <div>Estado</div>
+                    <div>Acciones</div>
+                </div>
+            `;
+            
+            pageProfiles.forEach(entry => {
+                const similarityClass = entry.similarity_score >= 0.7 ? 'high' : entry.similarity_score >= 0.4 ? 'medium' : 'low';
+                const similarityPct = (entry.similarity_score * 100).toFixed(1);
+                const matchedCount = entry.matched_keywords?.length || 0;
+                const missingCount = entry.missing_keywords?.length || 0;
+                
+                html += `
+                    <div class="profile-item" data-id="${entry.id}" data-type="${entry.profile_type}" data-similarity="${entry.similarity_score}" data-seniority="${entry.seniority || ''}" data-date="${entry.created_at}">
+                        <div class="profile-main">
+                            <div class="profile-title-row">
+                                <span class="profile-title">${escapeHtml(entry.job_title)}</span>
+                                <span class="profile-company">@ ${escapeHtml(entry.company)}</span>
+                                <span class="profile-type-badge type-${entry.profile_type}">${entry.profile_type_label}</span>
+                            </div>
+                            <div class="profile-meta">
+                                ${matchedCount ? `<span>✓ ${matchedCount} coinciden</span>` : ''}
+                                ${missingCount ? `<span>✗ ${missingCount} faltantes</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="profile-similarity">
+                            <div class="similarity-bar">
+                                <div class="similarity-fill ${similarityClass}" style="width: ${similarityPct}%"></div>
+                            </div>
+                            <span class="similarity-text">${similarityPct}%</span>
+                        </div>
+                        <div class="profile-date">${entry.created_at}</div>
+                        <div class="profile-seniority">${escapeHtml(entry.seniority || 'No especificado')}</div>
+                        <div class="profile-status">
+                            <span class="status-badge ${entry.from_cache ? 'cached' : 'new'}">
+                                ${entry.from_cache ? '⚡ Caché' : '✨ Nuevo'}
+                            </span>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="previewProfile('${entry.id}')" title="Ver HTML">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                HTML
+                            </button>
+                            <button class="btn btn-primary btn-sm btn-lang" onclick="downloadPDF('${entry.id}', 'es')" title="Descargar PDF en Español">ES ↓</button>
+                            <button class="btn btn-info btn-sm btn-lang" onclick="downloadPDF('${entry.id}', 'en')" title="Descargar PDF en Inglés">EN ↓</button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteProfile('${entry.id}')" title="Eliminar">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const similarityFilter = document.getElementById('similarityFilter').value;
+            const seniorityFilter = document.getElementById('seniorityFilter').value;
+            
+            filteredProfiles = allProfiles.filter(p => {
+                // Search filter
+                if (searchTerm) {
+                    const text = (p.job_title + ' ' + p.company + ' ' + (p.matched_keywords?.join(' ') || '') + ' ' + (p.missing_keywords?.join(' ') || '')).toLowerCase();
+                    if (!text.includes(searchTerm)) return false;
+                }
+                
+                // Type filter (from select)
+                if (typeFilter && p.profile_type !== typeFilter) return false;
+                
+                // Type filter (from chips)
+                if (activeTypeChips.size > 0 && !activeTypeChips.has(p.profile_type)) return false;
+                
+                // Similarity filter
+                if (similarityFilter) {
+                    if (similarityFilter === 'high' && p.similarity_score < 0.7) return false;
+                    if (similarityFilter === 'medium' && (p.similarity_score < 0.4 || p.similarity_score >= 0.7)) return false;
+                    if (similarityFilter === 'low' && p.similarity_score >= 0.4) return false;
+                }
+                
+                // Seniority filter
+                if (seniorityFilter && p.seniority !== seniorityFilter) return false;
+                
+                return true;
+            });
+            
+            currentPage = 1;
+            renderProfiles();
+            renderPagination();
+        }
+        
+        function toggleChip(chip) {
+            const type = chip.dataset.type;
+            if (activeTypeChips.has(type)) {
+                activeTypeChips.delete(type);
+                chip.classList.remove('active');
+            } else {
+                activeTypeChips.add(type);
+                chip.classList.add('active');
+            }
+            // Sync select
+            const select = document.getElementById('typeFilter');
+            if (activeTypeChips.size === 1) {
+                select.value = [...activeTypeChips][0];
+            } else {
+                select.value = '';
+            }
+            applyFilters();
+        }
+        
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('similarityFilter').value = '';
+            document.getElementById('seniorityFilter').value = '';
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            activeTypeChips.clear();
+            applyFilters();
+        }
+        
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProfiles.length / pageSize);
+            const start = (currentPage - 1) * pageSize + 1;
+            const end = Math.min(currentPage * pageSize, filteredProfiles.length);
+            
+            document.getElementById('paginationInfo').textContent = 
+                filteredProfiles.length > 0 
+                    ? `Mostrando ${start}-${end} de ${filteredProfiles.length} (${totalPages} páginas)`
+                    : 'Sin resultados';
+            
+            document.getElementById('prevPage').disabled = currentPage <= 1;
+            document.getElementById('nextPage').disabled = currentPage >= totalPages;
+            
+            // Page numbers
+            let html = '';
+            const maxVisible = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+            
+            if (endPage - startPage + 1 < maxVisible) {
+                startPage = Math.max(1, endPage - maxVisible + 1);
+            }
+            
+            if (startPage > 1) {
+                html += `<button class="pagination-btn" onclick="goToPage(1)">1</button>`;
+                if (startPage > 2) html += `<span class="pagination-ellipsis">...</span>`;
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="pagination-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<span class="pagination-ellipsis">...</span>`;
+                html += `<button class="pagination-btn" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+            }
+            
+            document.getElementById('pageNumbers').innerHTML = html;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            renderProfiles();
+            renderPagination();
+        }
+        
+        function changePage(delta) {
+            goToPage(currentPage + delta);
+        }
+        
+        function changePageSize(size) {
+            pageSize = parseInt(size);
+            currentPage = 1;
+            renderProfiles();
+            renderPagination();
+        }
+        
+        // Sidebar toggle for mobile
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024 && 
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target) &&
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+        
+        // Tab switching
+        function switchTab(tabName) {
+            currentTab = tabName;
+            
+            tabs.forEach(t => {
+                t.classList.toggle('active', t.dataset.tab === tabName);
+            });
+            
+            panels.forEach(p => {
+                p.classList.toggle('active', p.id === `panel-${tabName}`);
+            });
+            
+            document.getElementById('pageTitle').textContent = 
+                tabName === 'dashboard' ? 'Dashboard' :
+                tabName === 'profiles' ? 'Perfiles Generados' :
+                tabName === 'jobs' ? 'Empleos' :
+                tabName === 'profile' ? 'Perfil Maestro' :
+                'Oferta Laboral';
+            
+            if (window.innerWidth <= 1024) {
+                sidebar.classList.remove('open');
+            }
+        }
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+        });
+        
+        // Jobs logic
+        async function loadJobsData() {
+            try {
+                const res = await fetch('/api/jobs?page=1&page_size=1000');
+                const data = await res.json();
+                allJobs = data.entries || [];
+                const profSel = document.getElementById('jobsProfile');
+                const modSel = document.getElementById('jobsModality');
+                (data.profiles || []).forEach(p => {
+                    const o = document.createElement('option'); o.value = p; o.textContent = p; profSel.appendChild(o);
+                });
+                (data.modalities || []).forEach(m => {
+                    const o = document.createElement('option'); o.value = m; o.textContent = m; modSel.appendChild(o);
+                });
+                applyJobsFilters();
+            } catch (e) {
+                console.error('jobs load error', e);
+            }
+        }
+        function setupJobsUI() {
+            const s = document.getElementById('jobsSearch');
+            if (!s) return;
+            s.addEventListener('input', () => { jobsPage = 1; applyJobsFilters(); });
+            document.getElementById('jobsProfile').addEventListener('change', () => { jobsPage = 1; applyJobsFilters(); });
+            document.getElementById('jobsModality').addEventListener('change', () => { jobsPage = 1; applyJobsFilters(); });
+            document.getElementById('jobsPageSize').addEventListener('change', (e) => { jobsPageSize = parseInt(e.target.value); jobsPage = 1; applyJobsFilters(); });
+            document.getElementById('jobsPrev').addEventListener('click', () => { if (jobsPage > 1) { jobsPage--; renderJobs(); } });
+            document.getElementById('jobsNext').addEventListener('click', () => { if (jobsPage < jobsTotalPages) { jobsPage++; renderJobs(); } });
+        }
+        function applyJobsFilters() {
+            const search = document.getElementById('jobsSearch').value.toLowerCase().trim();
+            const prof = document.getElementById('jobsProfile').value;
+            const mod = document.getElementById('jobsModality').value;
+            filteredJobs = allJobs.filter(j => {
+                if (search && !( (j.title||'')+' '+(j.company||'')+' '+(j.location||'') ).toLowerCase().includes(search)) return false;
+                if (prof && j.profile !== prof) return false;
+                if (mod && j.modality !== mod) return false;
+                return true;
+            });
+            jobsTotalPages = Math.max(1, Math.ceil(filteredJobs.length / jobsPageSize));
+            if (jobsPage > jobsTotalPages) jobsPage = jobsTotalPages;
+            renderJobs();
+        }
+        function renderJobs() {
+            const tbody = document.getElementById('jobsTbody');
+            const empty = document.getElementById('jobsEmpty');
+            const info = document.getElementById('jobsInfo');
+            const start = (jobsPage - 1) * jobsPageSize;
+            const pageItems = filteredJobs.slice(start, start + jobsPageSize);
+            tbody.innerHTML = '';
+            if (pageItems.length === 0) { empty.style.display = 'block'; } else { empty.style.display = 'none'; }
+            pageItems.forEach(j => {
+                const tr = document.createElement('tr');
+                tr.style.borderBottom = '1px solid var(--border)';
+                tr.innerHTML = `
+                    <td style="padding:8px;">${escapeHtml(j.title||'')}</td>
+                    <td style="padding:8px;">${escapeHtml(j.company||'')}</td>
+                    <td style="padding:8px;">${escapeHtml(j.location||'')}</td>
+                    <td style="padding:8px;">${escapeHtml(j.modality||'')}</td>
+                    <td style="padding:8px;">${escapeHtml(j.profile||'')}</td>
+                    <td style="padding:8px;">${escapeHtml(j.seniority||'')}</td>
+                    <td style="padding:8px;">${escapeHtml(j.source||'')}</td>
+                    <td style="padding:8px;"><a href="${escapeAttr(j.url||'#')}" target="_blank" rel="noopener">Abrir</a></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            info.textContent = `Mostrando ${filteredJobs.length === 0 ? 0 : start+1}-${Math.min(start+jobsPageSize, filteredJobs.length)} de ${filteredJobs.length}`;
+            document.getElementById('jobsPrev').disabled = jobsPage <= 1;
+            document.getElementById('jobsNext').disabled = jobsPage >= jobsTotalPages;
+        }
+        function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+        function escapeAttr(s){ return String(s).replace(/"/g,'&quot;'); }
+
+        // Toast notifications
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    ${type === 'success' ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' : 
+                      type === 'error' ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>' :
+                      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'}
+                </div>
+                <div class="toast-message">${escapeHtml(message)}</div>
+                <button class="toast-close" onclick="this.parentElement.remove()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Profile actions
+        async function previewProfile(id, lang = null) {
+            try {
+                const qs = lang ? `?lang=${encodeURIComponent(lang)}` : '';
+                const response = await fetch(`/api/profiles/${id}/preview${qs}`);
+                if (!response.ok) throw new Error('Error al cargar preview');
+                window.open(`/api/profiles/${id}/preview${qs}`, '_blank');
+            } catch (e) {
+                showToast('Error al abrir preview: ' + e.message, 'error');
+            }
+        }
+        
+        async function previewPDF(id, lang = null) {
+            try {
+                const qs = lang ? `?lang=${encodeURIComponent(lang)}` : '';
+                window.open(`/api/profiles/${id}/preview-pdf${qs}`, '_blank');
+            } catch (e) {
+                showToast('Error al abrir PDF: ' + e.message, 'error');
+            }
+        }
+        
+        async function downloadPDF(id, lang = null) {
+            try {
+                const qs = lang ? `?lang=${encodeURIComponent(lang)}` : '';
+                const response = await fetch(`/api/profiles/${id}/pdf${qs}`);
+                if (!response.ok) throw new Error('Error al descargar');
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = response.headers.get('content-disposition')?.split('filename=')[1]?.replace(/"/g, '') || `CV_${id}${lang ? '_' + lang : ''}.pdf`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+                showToast(`PDF descargado correctamente${lang ? ' (' + lang.toUpper() + ')' : ''}`);
+            } catch (e) {
+                showToast('Error al descargar: ' + e.message, 'error');
+            }
+        }
+        
+        async function deleteProfile(id) {
+            if (!confirm('¿Eliminar este perfil?')) return;
+            try {
+                const response = await fetch(`/api/profiles/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('Perfil eliminado');
+                    loadProfilesData();
+                } else {
+                    showToast(data.message || 'Error al eliminar', 'error');
+                }
+            } catch (e) {
+                showToast('Error: ' + e.message, 'error');
+            }
+        }
+        
+        // Offer actions
+        async function loadOfferFromFile() {
+            try {
+                const response = await fetch('/api/offers/current');
+                const data = await response.json();
+                if (data.text) {
+                    // Parse and fill form
+                    const lines = data.text.split('\n');
+                    document.getElementById('oTitle').value = lines[0] || '';
+                    for (const line of lines) {
+                        if (line.toLowerCase().startsWith('empresa:')) {
+                            document.getElementById('oCompany').value = line.split(':')[1].trim();
+                        }
+                    }
+                    document.getElementById('oDescription').value = data.text;
+                    showToast('Oferta cargada desde archivo');
+                }
+            } catch (e) {
+                showToast('Error al cargar oferta: ' + e.message, 'error');
+            }
+        }
+        
+        async function saveOffer() {
+            const offer = {
+                title: document.getElementById('oTitle').value,
+                company: document.getElementById('oCompany').value,
+                description: document.getElementById('oDescription').value,
+                requirements: document.getElementById('oRequirements').value,
+                responsibilities: document.getElementById('oResponsibilities').value,
+                location: document.getElementById('oLocation').value,
+                modality: document.getElementById('oModality').value,
+                employment_type: document.getElementById('oEmploymentType').value,
+                seniority: document.getElementById('oSeniority').value,
+                salary_range: document.getElementById('oSalary').value,
+                technologies: document.getElementById('oTechnologies').value.split(',').map(s => s.trim()).filter(Boolean),
+                nice_to_have: document.getElementById('oNiceToHave').value.split(',').map(s => s.trim()).filter(Boolean)
+            };
+            
+            try {
+                const response = await fetch('/api/offers/current', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(offer)
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('Oferta guardada');
+                    document.getElementById('generateSection').style.display = 'block';
+                    document.getElementById('analysisResult').style.display = 'none';
+                } else {
+                    showToast(data.message || 'Error al guardar', 'error');
+                }
+            } catch (e) {
+                showToast('Error: ' + e.message, 'error');
+            }
+        }
+        
+        async function analyzeOffer() {
+            try {
+                const response = await fetch('/api/analyze', { method: 'POST' });
+                const data = await response.json();
+                if (data.similarity !== undefined) {
+                    analysisData = data;
+                    document.getElementById('analysisResult').style.display = 'block';
+                    document.getElementById('generateSection').style.display = 'block';
+                    
+                    document.getElementById('simScore').textContent = Math.round(data.similarity * 100) + '%';
+                    document.getElementById('matchedCount').textContent = data.matched_count;
+                    document.getElementById('missingCount').textContent = data.missing_count;
+                    
+                    document.getElementById('matchedList').innerHTML = data.matched_keywords.map(k => 
+                        `<span class="filter-chip dev active" style="font-size: 11px;">${escapeHtml(k)}</span>`
+                    ).join('');
+                    document.getElementById('missingList').innerHTML = data.missing_keywords.map(k => 
+                        `<span class="filter-chip other" style="font-size: 11px;">${escapeHtml(k)}</span>`
+                    ).join('');
+                    
+                    showToast(`Análisis completo: ${Math.round(data.similarity * 100)}% similitud`);
+                }
+            } catch (e) {
+                showToast('Error al analizar: ' + e.message, 'error');
+            }
+        }
+        
+        async function generateCV() {
+            const useCached = document.getElementById('useCached').checked;
+            const photoEnabled = document.getElementById('photoEnabled').checked;
+            const lang = document.getElementById('langSelect')?.value || 'es';
+            await doGenerate(useCached, photoEnabled, lang);
+        }
+        
+        async function autoGenerate() {
+            const useCached = document.getElementById('useCached').checked;
+            const photoEnabled = document.getElementById('photoEnabled').checked;
+            const lang = document.getElementById('langSelect')?.value || 'es';
+            await doGenerate(useCached, photoEnabled, lang);
+        }
+        
+        async function doGenerate(useCached, photoEnabled, lang = 'es') {
+            const btn = event.target.closest('button');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Generando...';
+            
+            try {
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ use_cached: useCached, photo_enabled: photoEnabled, lang })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast(data.message || (data.cached ? 'CV generado desde caché' : `CV generado correctamente (${(data.lang || lang).toUpper()})`));
+                    document.getElementById('analysisResult').style.display = 'none';
+                    loadProfilesData();
+                    switchTab('profiles');
+                } else {
+                    showToast(data.message || data.detail || 'Error al generar', 'error');
+                }
+            } catch (e) {
+                showToast('Error: ' + e.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = btn.onclick.toString().includes('autoGenerate') 
+                    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M18 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/><polyline points="16 17 12 21 8 17"/></svg> Auto-generar CV + PDF (analiza + genera)'
+                    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M18 13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/><polyline points="16 17 12 21 8 17"/></svg> Generar CV Adaptado + PDF (paso a paso)';
+            }
+        }
+        
+        async function loadAnalysisIfExists() {
+            try {
+                const response = await fetch('/api/analyze', { method: 'POST' });
+                // Don't show error if no offer
+            } catch (e) {}
+        }
+        
+        // Profile actions
+        async function saveProfile() {
+            try {
+                const currentRes = await fetch('/api/profile');
+                if (!currentRes.ok) throw new Error('No se pudo cargar el perfil actual');
+                const profile = await currentRes.json();
+
+                profile.full_name = document.getElementById('pfull_name').value;
+                profile.headline = document.getElementById('pheadline').value;
+                profile.summary = document.getElementById('psummary').value;
+                profile.target_seniority = document.getElementById('ptarget_seniority').value;
+                profile.contact = {
+                    ...profile.contact,
+                    email: document.getElementById('pemail').value,
+                    phone: document.getElementById('pphone').value,
+                    linkedin: document.getElementById('plinkedin').value,
+                    github: document.getElementById('pgithub').value,
+                    portfolio: document.getElementById('pportfolio').value,
+                    location: document.getElementById('plocation').value
+                };
+
+                const response = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(profile)
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('Perfil guardado correctamente');
+                    location.reload();
+                } else {
+                    showToast(data.detail || data.message || 'Error al guardar', 'error');
+                }
+            } catch (e) {
+                showToast('Error: ' + e.message, 'error');
+            }
+        }
+        
+        async function validateProfile() {
+            try {
+                const response = await fetch('/api/profile');
+                if (response.ok) {
+                    showToast('Perfil válido');
+                } else {
+                    showToast('Perfil inválido o no configurado', 'warning');
+                }
+            } catch (e) {
+                showToast('Error validando: ' + e.message, 'error');
+            }
+        }
+        
+        async function uploadPhoto(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('/api/upload-photo', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('Foto subida correctamente');
+                    document.getElementById('profileAvatarPreview').innerHTML = `<img src="${data.path}" alt="Foto" style="width:100%;height:100%;object-fit:cover;">`;
+                    document.getElementById('sidebarAvatar').innerHTML = `<img src="${data.path}" alt="Foto" style="width:100%;height:100%;object-fit:cover;">`;
+                } else {
+                    showToast(data.message || 'Error al subir', 'error');
+                }
+            } catch (e) {
+                showToast('Error: ' + e.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

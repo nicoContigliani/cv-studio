@@ -1,0 +1,612 @@
+{
+  "id": "empresa-no-especific-empresa:-techstartup-20261124",
+  "master_profile_version": "1.0.0",
+  "job_offer_hash": "7a005c67b5c7867672dd6dea23f961a0",
+  "similarity_score": 0.3601809459898028,
+  "created_at": "2026-11-24",
+  "profile_data": {
+    "version": "1.0.0",
+    "updated_at": "2026-11-24",
+    "full_name": "Nicolás Contigliani",
+    "headline": "Senior Full-Stack Developer | React, Next.js, TypeScript, Node.js, PostgreSQL",
+    "summary": "Desarrollador Web Full-Stack con experiencia en desarrollo web full-stack, React, Next.js, TypeScript, Node.js, bases de datos relacionales y NoSQL. Especialista en arquitectura de microfrontends y micro-servicios y mentoría y liderazgo técnico. Stack principal: React.js (Hooks, Redux, Zustand, TanStack), Next.js, Astro.js, JavaScript ES6+, TypeScript.",
+    "contact": {
+      "email": "nico.contigliani@gmail.com",
+      "phone": "+54 9 261 244 4106",
+      "linkedin": "https://linkedin.com/in/nicolas-contigliani",
+      "github": "https://github.com/nicoContigliani",
+      "portfolio": "https://llakascript.com",
+      "location": "Mendoza, Argentina"
+    },
+    "photo_path": "assets/foto.jpg",
+    "skills": [
+      {
+        "name": "React.js (Hooks, Redux, Zustand, TanStack)",
+        "category": "Frameworks",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Next.js",
+        "category": "Frameworks",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Astro.js",
+        "category": "Frameworks",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Node.js",
+        "category": "Frameworks",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Express.js",
+        "category": "Frameworks",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Nest.js",
+        "category": "Frameworks",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "JavaScript ES6+",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "TypeScript",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Material UI",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Bootstrap",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Metro4",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Framer Motion",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "HTML5 / CSS3",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Hapi.js",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "PHP (CakePHP)",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "API REST",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "GraphQL",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Nodemailer",
+        "category": "Frameworks",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Bases de datos",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "MySQL",
+        "category": "Bases de datos",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "SQL Server",
+        "category": "Bases de datos",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "MongoDB",
+        "category": "Bases de datos",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "SQLite",
+        "category": "Bases de datos",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Prisma",
+        "category": "Bases de datos",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Sequelize",
+        "category": "Bases de datos",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Mongoose",
+        "category": "Bases de datos",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Supabase",
+        "category": "Bases de datos",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Redes de Datos y Telecomunicaciones",
+        "category": "Herramientas",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "TCP/IP",
+        "category": "Herramientas",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Cisco",
+        "category": "Herramientas",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "React Native",
+        "category": "Herramientas",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Expo",
+        "category": "Herramientas",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Android (Java)",
+        "category": "Herramientas",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "GNU/Linux (Ubuntu, Huayra, Kali)",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Windows Server",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Docker",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "SSH / HTTP / HTTPS / SSL/TLS / DNS",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Git",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Postman",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Puppeteer",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Figma",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Python",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "TensorFlow",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Agentes de IA (Ollama, Cline, Kilo Code)",
+        "category": "Herramientas",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Scrum",
+        "category": "Metodologías",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Agile",
+        "category": "Metodologías",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Gestión documental",
+        "category": "Metodologías",
+        "level": 4,
+        "years_experience": 5.0,
+        "certified": false
+      },
+      {
+        "name": "Soporte técnico y mesa de ayuda",
+        "category": "Metodologías",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      },
+      {
+        "name": "Planificación y evaluación pedagógica (DGE)",
+        "category": "Metodologías",
+        "level": 3,
+        "years_experience": 3.0,
+        "certified": false
+      }
+    ],
+    "experience": [
+      {
+        "company": "OpenDev",
+        "role": "Desarrollador Full-Stack",
+        "start_date": "2022-05-01",
+        "end_date": null,
+        "current": true,
+        "description": "Desarrollo full-stack con React y Node.js para sistema de organización de documentación y mensajería orientado a estudios contables y jurídicos. Ingreso en mayo tras terminar en Flexxus.",
+        "achievements": [
+          "Estructuración de flujos documentales y comunicación para optimizar la gestión administrativa de clientes y profesionales."
+        ],
+        "technologies": [],
+        "employment_type": "Tiempo completo",
+        "modality": "Híbrido",
+        "location": "Argentina"
+      },
+      {
+        "company": "Flexxus",
+        "role": "Desarrollador Full-Stack (Monotributista)",
+        "start_date": "2022-01-01",
+        "end_date": "2022-04-30",
+        "current": false,
+        "description": "Desarrollo de sistema web de carro de compras utilizando React y Node.js como monotributista.",
+        "achievements": [
+          "Integración de funcionalidades comerciales y de gestión de pedidos con enfoque práctico."
+        ],
+        "technologies": [],
+        "employment_type": "Tiempo completo",
+        "modality": "Híbrido",
+        "location": "Argentina"
+      },
+      {
+        "company": "Farmacia del Plata (Grupo del Plata Salud)",
+        "role": "Desarrollador Full-Stack",
+        "start_date": "2021-01-01",
+        "end_date": "2021-12-31",
+        "current": false,
+        "description": "Participación en desarrollo web con PHP (CakePHP) y React sobre entorno Linux.",
+        "achievements": [
+          "Desarrollo de aplicación móvil para Android en Java / React Native."
+        ],
+        "technologies": [],
+        "employment_type": "Tiempo completo",
+        "modality": "Híbrido",
+        "location": "Argentina"
+      },
+      {
+        "company": "Independiente / Freelance",
+        "role": "Desarrollador Full-Stack (Freelance)",
+        "start_date": "2019-01-01",
+        "end_date": "2020-12-31",
+        "current": false,
+        "description": "Relevamiento de requerimientos, desarrollo y entrega de soluciones web a medida de forma independiente.",
+        "achievements": [],
+        "technologies": [],
+        "employment_type": "Tiempo completo",
+        "modality": "Híbrido",
+        "location": "Mendoza, Argentina"
+      },
+      {
+        "company": "Dirección General de Escuelas (DGE) — Mendoza",
+        "role": "Docente TIC y Algoritmos / Admin. Red Conectar Igualdad (2014-2018)",
+        "start_date": "2014-01-01",
+        "end_date": null,
+        "current": true,
+        "description": "Docente de TIC y Resolución de Problemas y Diseño de Algoritmos en nivel secundario y adultos (CENS). Simultáneamente (2014-2018): Administrador de Red, Soporte Técnico e Infraestructura del Programa Conectar Igualdad en establecimientos educativos de la DGE Mendoza.",
+        "achievements": [
+          "Docente de TIC y Resolución de Problemas y Diseño de Algoritmos (secundario y CENS).",
+          "Planificación curricular, material didáctico, evaluación bajo normativa DGE Mendoza.",
+          "Admin. redes locales, servidores, equipamiento en establecimientos (Conectar Igualdad 2014-2018).",
+          "Soporte técnico N1/N2, diagnóstico fallas red/hardware, configuración Linux/Windows.",
+          "Control de acceso a red, administración cuentas/perfiles, inventarios y procedimientos.",
+          "Formación en pensamiento lógico, resolución de problemas algorítmicos y alfabetización digital."
+        ],
+        "technologies": [],
+        "employment_type": "Tiempo completo",
+        "modality": "Híbrido",
+        "location": "Mendoza, Argentina"
+      }
+    ],
+    "education": [
+      {
+        "institution": "Instituto de Educación Superior 9-008 Manuel Belgrano",
+        "degree": "Tecnicatura Superior en Análisis de Sistemas y Programación de Sistemas",
+        "field_of_study": "",
+        "start_date": "2016-03-01",
+        "end_date": "2021-12-31",
+        "current": false,
+        "description": "",
+        "gpa": null,
+        "honors": []
+      },
+      {
+        "institution": "ITU - Instituto Tecnológico Universitario (Universidad Nacional de Cuyo)",
+        "degree": "Técnico Universitario en Redes de Datos y Telecomunicaciones",
+        "field_of_study": "",
+        "start_date": "2011-03-01",
+        "end_date": "2015-12-31",
+        "current": false,
+        "description": "",
+        "gpa": null,
+        "honors": []
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Next.js App Router Fundamentals",
+        "issuer": "Vercel",
+        "issue_date": "2025-01-01",
+        "expiry_date": null,
+        "credential_id": "",
+        "credential_url": ""
+      },
+      {
+        "name": "JavaScript 2020: Curso desde Principiante hasta Profesional (JSON, Axios, Fetch)",
+        "issuer": "Udemy",
+        "issue_date": "2020-01-01",
+        "expiry_date": null,
+        "credential_id": "",
+        "credential_url": ""
+      },
+      {
+        "name": "React JS ¡Desde Cero! Hooks, Redux, Context, Firebase y más",
+        "issuer": "Udemy",
+        "issue_date": "2020-01-01",
+        "expiry_date": null,
+        "credential_id": "",
+        "credential_url": ""
+      },
+      {
+        "name": "Bullying: Abordaje Relacional - Cohorte 1",
+        "issuer": "IPAP / DGE Mendoza",
+        "issue_date": "2026-01-01",
+        "expiry_date": null,
+        "credential_id": "",
+        "credential_url": ""
+      },
+      {
+        "name": "Linux para Principiantes",
+        "issuer": "Udemy",
+        "issue_date": "2020-01-01",
+        "expiry_date": null,
+        "credential_id": "",
+        "credential_url": ""
+      }
+    ],
+    "projects": [
+      {
+        "name": "Sistema Seguros",
+        "description": "Sistema desarrollado para una cadena de empresas de seguros orientado a la fidelización de clientes. Arquitectura Node.js MVC con base de datos PostgreSQL como API conectada a frontend en React.js (Bootstrap, Material UI y Metro 4) mediante rutas Express.js, integrando API de WhatsApp y Nodemailer para recordatorios.",
+        "technologies": [],
+        "url": "",
+        "github": "",
+        "start_date": null,
+        "end_date": null,
+        "highlights": []
+      },
+      {
+        "name": "LlakaShop, LlakaTournaments & Suplencias Mendoza",
+        "description": "Desarrollo de aplicaciones web y SaaS con Next.js, Astro.js, TypeScript, Node.js, MongoDB, PostgreSQL y Clerk (gestión de usuarios/autenticación), además de herramientas de automatización y alertas.",
+        "technologies": [],
+        "url": "",
+        "github": "",
+        "start_date": null,
+        "end_date": null,
+        "highlights": []
+      },
+      {
+        "name": "AtalayaScan y Laboratorio de Redes / Ciberseguridad en Docker",
+        "description": "Herramienta AtalayaScan para revisión de cabeceras HTTP, certificados SSL/TLS y DNS; laboratorio en Docker con Wazuh SIEM, Kali Linux, Burp Suite, Nmap y prácticas en PortSwigger; entorno de datos con PostgreSQL y JupyterLab.",
+        "technologies": [],
+        "url": "",
+        "github": "",
+        "start_date": null,
+        "end_date": null,
+        "highlights": []
+      }
+    ],
+    "languages": [
+      {
+        "name": "Español",
+        "level": "Nativo",
+        "certified": false
+      },
+      {
+        "name": "Inglés",
+        "level": "B1",
+        "certified": false
+      }
+    ],
+    "target_roles": [
+      "Senior Full-Stack Developer",
+      "Full-Stack Developer",
+      "Tech Lead",
+      "Desarrollador Full-Stack Senior"
+    ],
+    "target_seniority": "Semi-Senior",
+    "preferred_modality": "Híbrido",
+    "salary_expectation": "A convenir",
+    "availability": "Full Time, Part Time, Docencia / Proyectos",
+    "willing_to_relocate": false
+  },
+  "matched_keywords": [
+    "desarrollo",
+    "docker",
+    "full",
+    "mongodb",
+    "next.js",
+    "node.js",
+    "postgresql",
+    "react",
+    "stack",
+    "typescript"
+  ],
+  "missing_keywords": [
+    "actions",
+    "agencia",
+    "aires",
+    "argentina",
+    "arquitectura",
+    "aws",
+    "bdd",
+    "buenos",
+    "cypress",
+    "decisiones",
+    "descripción",
+    "developer",
+    "digital",
+    "empresa",
+    "end",
+    "event",
+    "express",
+    "github",
+    "gitlab",
+    "graphql"
+  ],
+  "adaptation_notes": "[ARQUETIPO: FULLSTACK] Headline adaptado a: Senior Full-Stack Developer | React, Next.js, TypeScript, Node.js, PostgreSQL | Skills reordenados por: Frameworks, Bases de datos, Herramientas, Metodologías | Experiencia reordenada por relevancia a fullstack | Gaps detectados: actions, agencia, aires, argentina, arquitectura → sugerir en entrevista como 'en formación/interés'",
+  "photo_enabled": true
+}

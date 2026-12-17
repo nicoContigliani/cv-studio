@@ -1,0 +1,31 @@
+Empresa: Platform Engineering Team / Scale-up
+
+DevOps Engineer / Platform Engineer / SRE
+
+Buenos Aires, Argentina · Remoto
+
+Descripción:
+Buscamos DevOps/Platform Engineer para construir y operar la plataforma interna de desarrolladores (IDP). Infraestructura como código, GitOps, observabilidad, developer experience.
+
+Responsabilidades:
+- Diseño y mantenimiento de plataforma Kubernetes multi-cluster (EKS, GKE, AKS, on-prem)
+- GitOps: ArgoCD, Flux, Helm, Kustomize, policy-as-code (OPA/Gatekeeper)
+- CI/CD pipelines: GitHub Actions, GitLab CI, Tekton, Argo Workflows
+- Infraestructura como código: Terraform, Terragrunt, Crossplane, Pulumi
+- Observabilidad full-stack: Prometheus, Grafana, Loki, Tempo, OpenTelemetry
+- Developer experience: Backstage, CLI tools, self-service, golden paths
+- Seguridad: secret management (Vault, Sealed Secrets), supply chain (SLSA, cosign)
+- Cost optimization: FinOps, Kubecost, rightsizing, spot instances
+
+Requisitos:
+- 3+ años Kubernetes en producción (EKS/GKE/AKS + on-prem)
+- Terraform avanzado (módulos, workspaces, state management, testing)
+- Scripting: Go, Python, Bash para operadores, controllers, tooling
+- Linux internals, networking (CNI, CNI plugins, eBPF, Cilium)
+- Certificaciones: CKAD, CKA, CKS, AWS/GCP/Azure DevOps, Terraform Associate
+- GitOps, ArgoCD/Flux, Helm, Kustomize, OPA
+- Inglés B2+, mentalidad de producto, DX focus
+
+Tecnologías: Kubernetes, EKS, GKE, ArgoCD, Flux, Terraform, Helm, Prometheus, Grafana, Loki, Tempo, OpenTelemetry, Vault, Cilium, Go, Python, GitHub Actions, GitLab CI, Crossplane
+
+Nice to have: Operator development (Kubebuilder, Operator SDK), Service Mesh (Istio, Linkerd), eBPF (Cilium, bpftrace), Platform engineering (Backstage, Cortex), FinOps, Policy-as-code

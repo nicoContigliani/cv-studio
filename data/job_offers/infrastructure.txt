@@ -1,0 +1,30 @@
+Empresa: InfraCloud Systems
+
+Ingeniero de Infraestructura y Redes / Network Engineer
+
+Córdoba, Argentina · Híbrido
+
+Descripción:
+Buscamos Ingeniero de Infraestructura para diseñar, implementar y operar la red corporativa y cloud de clientes enterprise. Trabajarás con arquitectura de redes híbridas, automatización y observabilidad.
+
+Responsabilidades:
+- Diseño e implementación de redes LAN/WAN/SD-WAN (Cisco, Fortinet, MikroTik)
+- Configuración y gestión de firewalls, VPN, balanceadores de carga
+- Arquitectura cloud híbrida: AWS VPC, Azure VNet, GCP VPC, Direct Connect, ExpressRoute
+- Automatización de red: Ansible, Terraform, Python (Netmiko, NAPALM, Nornir)
+- Monitoreo y observabilidad: Prometheus, Grafana, Zabbix, PRTG, SNMP, NetFlow
+- Implementación de DNS, DHCP, IPAM, RADIUS/TACACS+, 802.1X
+- Gestión de certificados SSL/TLS, PKI, ACME
+- Documentación técnica, diagramas, runbooks, disaster recovery
+
+Requisitos:
+- Certificaciones: CCNA/CCNP, Fortinet NSE, AWS Networking Specialty (valoradas)
+- Protocolos: BGP, OSPF, EIGRP, IS-IS, VRF, MPLS, VXLAN, EVPN
+- Experiencia con Linux (RHEL, Ubuntu, Debian), Windows Server
+- Contenedores: Docker, Kubernetes (CNI: Calico, Cilium, Flannel)
+- Scripting: Python, Bash, Go para automatización
+- Inglés técnico B2+
+
+Tecnologías: Cisco, Fortinet, MikroTik, AWS, Azure, GCP, Ansible, Terraform, Python, Docker, Kubernetes, Prometheus, Grafana, Zabbix, BGP, OSPF, VXLAN, SSL/TLS, PKI, Linux, Windows Server
+
+Nice to have: SD-WAN (Viptela, Meraki), Network automation (Nornir, NAPALM), eBPF, Cilium, Service Mesh (Istio, Linkerd), GitOps (ArgoCD, Flux)

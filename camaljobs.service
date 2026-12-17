@@ -1,0 +1,17 @@
+[Unit]
+Description=CamalJobs Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=nico
+WorkingDirectory=/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio
+Environment=PATH=/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/venv/bin
+ExecStart=/home/nico/Atalaya/Desarrollo/Python/PythonCamalJobs/cv-studio/venv/bin/python web_main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+Empresa: TechStartup / Agencia Digital
+
+Senior Full-Stack Developer / Tech Lead
+
+Buenos Aires, Argentina · Remoto / Híbrido
+
+Descripción:
+Buscamos Senior Full-Stack Developer para liderar desarrollo de productos SaaS B2B. Arquitectura moderna, calidad de código, mentoría y decisiones técnicas.
+
+Responsabilidades:
+- Desarrollo end-to-end: Frontend (React, Next.js, TypeScript) + Backend (Node.js, NestJS, PostgreSQL)
+- Arquitectura de microfrontends, micro-servicios, serverless, event-driven
+- Code review, CI/CD, testing (unit, integration, e2e, contract), observabilidad
+- Mentoring a developers junior/mid, pair programming, knowledge sharing
+- Decisiones técnicas: stack, patrones, trade-offs, debt técnico
+- Colaboración con Product, UX, DevOps, QA en squads ágiles (Scrum/Kanban)
+
+Requisitos:
+- 5+ años Full-Stack: React/Next.js, Node.js/NestJS/Express, TypeScript
+- Bases de datos: PostgreSQL (avanzado), Redis, MongoDB, Prisma/TypeORM
+- Cloud: AWS (Lambda, ECS, RDS, CloudFront), Vercel, Docker, Kubernetes
+- Testing: Jest, Vitest, Playwright, Cypress, Pact, TDD/BDD
+- CI/CD: GitHub Actions, GitLab CI, ArgoCD, Terraform
+- Inglés B2+, comunicación técnica, toma de decisiones
+
+Tecnologías: React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, Redis, MongoDB, AWS, Docker, Kubernetes, GitHub Actions, Jest, Playwright, Prisma, Terraform
+
+Nice to have: GraphQL, tRPC, Event sourcing, CQRS, Microfrontends (Module Federation), Svelte, Go, Rust, OpenTelemetry

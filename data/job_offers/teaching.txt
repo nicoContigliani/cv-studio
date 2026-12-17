@@ -1,0 +1,31 @@
+Empresa: Instituto Tecnológico Superior / Universidad Nacional
+
+Docente de Programación, Redes y Ciberseguridad / Profesor Universitario
+
+Mendoza, Argentina · Presencial
+
+Descripción:
+Buscamos Docente para dictar materias de Programación, Algoritmos, Redes de Computadoras y Fundamentos de Ciberseguridad en nivel terciario/universitario. Experiencia en planificación curricular, evaluación y seguimiento de trayectorias estudiantiles.
+
+Responsabilidades:
+- Dictado de clases teóricas y prácticas: Programación (Python, JavaScript, C), Estructuras de Datos, Algoritmos
+- Redes: TCP/IP, Enrutamiento, Switching, Servicios de Red, Seguridad Perimetral
+- Ciberseguridad: Fundamentos, Criptografía básica, Hardening, Concientización
+- Diseño de guías de laboratorio, trabajos prácticos, proyectos integradores
+- Evaluación continua, seguimiento de alumnos en riesgo, tutorías
+- Actualización constante de contenidos según tendencias del mercado
+- Participación en comisiones de carrera, acreditación (CONEAU), extensión universitaria
+
+Requisitos:
+- Título de grado en Sistemas, Informática, Computación o afín (excluyente)
+- Experiencia docente en nivel superior/universitario (mín. 2 años)
+- Conocimientos sólidos: Python, JavaScript/Node.js, Bases de Datos (SQL/NoSQL)
+- Redes: Cisco, Linux, Windows Server, Servicios (DNS, DHCP, Web, Mail)
+- Ciberseguridad: OWASP, Criptografía, Hardening, Normativas (ISO 27001, Ley 25.326)
+- Metodologías ágiles en educación: ABP, Flipped Classroom, Gamificación
+- Certificaciones valoradas: Cisco CCAI, AWS Academy, Microsoft Certified Trainer
+- Habilidades blandas: Comunicación, empatía, liderazgo, trabajo en equipo
+
+Tecnologías: Python, JavaScript, Node.js, Java, C, SQL, PostgreSQL, MongoDB, Cisco, Linux, Windows Server, Docker, Git, GitHub Classroom, Moodle, Jupyter, Wireshark, Nmap, OWASP ZAP
+
+Nice to have: Doctorado/Maestría en curso, Publicaciones académicas, Experiencia en acreditación CONEAU, Proyectos de extensión, Certificaciones Cisco/ AWS/ Microsoft

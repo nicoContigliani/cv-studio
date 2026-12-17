@@ -1,0 +1,33 @@
+Empresa: Grupo Empresarial / Consultora de Gestión
+
+Analista de Operaciones IT / Administrador de Sistemas y Soporte
+
+Mendoza, Argentina · Híbrido
+
+Descripción:
+Buscamos Analista de Operaciones IT para gestionar la infraestructura tecnológica, soporte a usuarios, procesos de mesa de ayuda y administración de sistemas de gestión empresarial (ERP, CRM).
+
+Responsabilidades:
+- Administración de servidores Linux/Windows, Active Directory, GPO, DNS, DHCP
+- Gestión de respaldos, replicación, disaster recovery, RTO/RPO
+- Soporte Nivel 2/3: mesa de ayuda, incidencias, solicitudes de servicio (ITIL)
+- Administración de ERP/CRM: Flexxus, SAP Business One, Odoo, Salesforce
+- Automatización de tareas: PowerShell, Bash, Python, Ansible
+- Gestión de licencias, inventario de activos (CMDB), proveedores cloud
+- Seguridad operativa: parcheo, hardening, control de accesos, auditorías
+- Documentación: procedimientos, runbooks, manuales de usuario, KPIs
+
+Requisitos:
+- Experiencia 3+ años en administración de sistemas / soporte IT
+- Windows Server (AD, GPO, WSUS, Hyper-V), Linux (RHEL, Ubuntu, Debian)
+- Virtualización: VMware vSphere, Proxmox, Hyper-V
+- Cloud: AWS (EC2, S3, RDS, IAM), Azure (VM, AD, Backup)
+- Bases de datos: SQL Server, PostgreSQL, MySQL (admin, backup, tuning)
+- Scripting: PowerShell, Bash, Python para automatización
+- ITIL Foundation (excluyente), ITIL Practitioner (valorado)
+- Certificaciones: Microsoft (AZ-104, MS-102), Linux (RHCSA), AWS (SAA), ITIL
+- Inglés técnico B1+, manejo de proveedores, gestión de cambios
+
+Tecnologías: Windows Server, Active Directory, Linux, VMware, Proxmox, AWS, Azure, SQL Server, PostgreSQL, PowerShell, Bash, Python, Ansible, Flexxus, SAP, Odoo, ITIL, Jira Service Management, Zabbix, PRTG
+
+Nice to have: Kubernetes, Docker, Terraform, GitOps, Observabilidad (Grafana, Loki), FinOps, Seguridad (ISO 27001, CIS Benchmarks), Project Management (PMP, Scrum Master)

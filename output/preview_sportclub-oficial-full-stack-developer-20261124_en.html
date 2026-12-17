@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicolás Contigliani - Senior Full-Stack Developer | React, Next.js, TypeScript, Node.js, PostgreSQL</title>
+    <style>
+        * { padding: 0; box-sizing: border-box; }
+
+        @page { size: A4; margin: 16mm 18mm; }
+
+        @font-face {
+            font-family: 'HelveticaNeue';
+            src: local('Helvetica Neue'), local('Helvetica'), local('Arial'), local('Liberation Sans'), local('sans-serif');
+        }
+
+        body {
+            font-family: 'HelveticaNeue', 'Helvetica', 'Arial', 'Liberation Sans', sans-serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
+            color: #111111;
+            background: #e8e8e8;
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 24px 16px;
+            margin: 0;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            position: relative;
+        }
+
+        .cv-container {
+            padding: 0 4mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .page {
+                width: 100%;
+                min-height: auto;
+                box-shadow: none;
+            }
+            .cv-container {
+                padding: 0;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            gap: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333333;
+            margin-bottom: 14px;
+        }
+
+        .photo-wrapper {
+            flex-shrink: 0;
+        }
+
+        .photo-container {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .photo-container img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+
+        .header-content { flex: 1; min-width: 0; }
+
+        .name {
+            font-size: 22pt;
+            font-weight: 700;
+            color: #111111;
+            line-height: 1.1;
+            margin-bottom: 2px;
+            letter-spacing: -0.3px;
+        }
+
+        .headline {
+            font-size: 11.5pt;
+            font-weight: 400;
+            color: #333333;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .contact-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 8.5pt;
+            color: #444444;
+            line-height: 1.5;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .contact-item a { color: #2563eb; text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+
+        /* ===== SECTIONS ===== */
+        .section { margin-bottom: 12px; }
+
+        .section-title {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #111111;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding-bottom: 3px;
+            border-bottom: 1.5px solid #111111;
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            font-size: 9.5pt;
+            line-height: 1.45;
+            color: #111111;
+            text-align: justify;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* ===== SKILLS - PLAIN TEXT LINES ===== */
+        .skills-list { display: flex; flex-direction: column; gap: 6px; }
+
+        .skill-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 9pt;
+            line-height: 1.5;
+        }
+
+        .skill-category {
+            font-weight: 700;
+            color: #111111;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .skill-items {
+            flex: 1;
+            min-width: 0;
+            color: #333333;
+            word-wrap: break-word;
+        }
+
+        /* ===== EXPERIENCE ===== */
+        .experience-item {
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .exp-role {
+            font-size: 10pt;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .exp-company {
+            font-size: 10pt;
+            font-weight: 400;
+            color: #333333;
+        }
+
+        .exp-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 8.5pt;
+            color: #555555;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .exp-period { font-weight: 500; }
+        .exp-location { color: #666666; }
+
+        .exp-description {
+            font-size: 9pt;
+            line-height: 1.45;
+            color: #333333;
+            text-align: justify;
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .achievements { list-style: none; padding-left: 0; margin: 0; }
+
+        .achievement {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 3px;
+            font-size: 9pt;
+            line-height: 1.45;
+            color: #333333;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .achievement::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #333333;
+            font-weight: 700;
+        }
+
+        /* ===== EDUCATION ===== */
+        .education-item {
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+        }
+
+        .edu-degree {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .edu-institution {
+            font-size: 9pt;
+            font-weight: 400;
+            color: #333333;
+            margin-top: 1px;
+        }
+
+        .edu-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 8.5pt;
+            color: #555555;
+            margin-top: 2px;
+        }
+
+        .edu-period { font-weight: 500; }
+
+        /* ===== CERTIFICATIONS ===== */
+        .certifications-list { display: flex; flex-direction: column; gap: 6px; }
+
+        .cert-item {
+            display: flex;
+            gap: 10px;
+            padding: 8px 10px;
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+
+        .cert-icon { flex-shrink: 0; color: #666666; font-size: 12pt; margin-top: 2px; }
+
+        .cert-info { flex: 1; min-width: 0; }
+
+        .cert-name { font-size: 9pt; font-weight: 600; color: #111111; }
+        .cert-issuer { font-size: 8.5pt; color: #555555; margin-top: 1px; }
+        .cert-date { font-size: 8pt; color: #777777; margin-top: 2px; }
+
+        /* ===== PROJECTS ===== */
+        .projects-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .project-item {
+            padding: 10px;
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+
+        .project-name { font-size: 9.5pt; font-weight: 700; color: #111111; margin-bottom: 2px; }
+        .project-description { font-size: 9pt; line-height: 1.45; color: #333333; margin-bottom: 6px; }
+
+        .project-tech {
+            display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px;
+            font-size: 8pt; color: #555555;
+        }
+
+        .project-link { font-size: 8.5pt; color: #2563eb; text-decoration: none; }
+
+        /* ===== LANGUAGES ===== */
+        .languages-line {
+            display: flex; flex-wrap: wrap; gap: 12px;
+            font-size: 9pt; color: #333333;
+        }
+
+        .lang-item { display: inline-flex; gap: 6px; align-items: center; }
+
+        .lang-name { font-weight: 600; color: #111111; }
+        .lang-level { color: #555555; font-size: 8.5pt; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 18px;
+            padding-top: 8px;
+            border-top: 1px solid #cccccc;
+            text-align: center;
+            font-size: 7.5pt;
+            color: #888888;
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .page { page-break-after: always; }
+            .page:last-child { page-break-after: avoid; }
+            .experience-item, .education-item, .project-item, .cert-item, .skill-line {
+                page-break-inside: avoid;
+            }
+            .no-photo .photo-wrapper { display: none; }
+        }
+
+        .no-photo .photo-wrapper { display: none; }
+        .no-photo .header-content { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="page no-photo">
+        <main class="cv-container">
+            <header class="header">
+            <div class="header-content">
+                <h1 class="name">Nicolás Contigliani</h1>
+                <p class="headline">Senior Full-Stack Developer | React, Next.js, TypeScript, Node.js, PostgreSQL</p>
+                <div class="contact-line">
+                    <span class="contact-item">✉ nico.contigliani@gmail.com</span>
+                    <span class="contact-item">📞 +54 9 261 244 4106</span>
+                    <span class="contact-item">📍 Mendoza, Argentina</span>
+                    <span class="contact-item"><a href="https://linkedin.com/in/nicolas-contigliani" target="_blank">LinkedIn</a></span>
+                    <span class="contact-item"><a href="https://github.com/nicoContigliani" target="_blank">GitHub</a></span>
+                    <span class="contact-item"><a href="https://llakascript.com" target="_blank">Portfolio</a></span>
+                </div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary">Senior Full-Stack Developer with experience in full-stack web development, React, Next.js, TypeScript, Node.js, relational and NoSQL databases. Specialist in microfrontend and microservice architecture and technical mentorship and leadership. Core stack: React.js (Hooks, Redux, Zustand, TanStack), Next.js, Astro.js, JavaScript ES6+, TypeScript.</p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-list">
+                <div class="skill-line">
+                    <span class="skill-category">Frameworks:</span>
+                    <span class="skill-items">React.js (Hooks, Redux, Zustand, TanStack), Next.js, Astro.js, JavaScript ES6+, TypeScript, Material UI, Bootstrap, Tailwind CSS, Metro4, Framer Motion, HTML5 / CSS3, Node.js, Express.js, Nest.js, Hapi.js, PHP (CakePHP), API REST, GraphQL, Nodemailer</span>
+                </div>
+                <div class="skill-line">
+                    <span class="skill-category">Databases:</span>
+                    <span class="skill-items">PostgreSQL, MySQL, SQL Server, MongoDB, SQLite, Prisma, Sequelize, Mongoose, Supabase</span>
+                </div>
+                <div class="skill-line">
+                    <span class="skill-category">Tools:</span>
+                    <span class="skill-items">Redes de Datos y Telecomunicaciones, TCP/IP, Cisco, GNU/Linux (Ubuntu, Huayra, Kali), Windows Server, Docker, SSH / HTTP / HTTPS / SSL/TLS / DNS, React Native, Expo, Android (Java), Git, Postman, Puppeteer, Figma, Python, TensorFlow, Agentes de IA (Ollama, Cline, Kilo Code)</span>
+                </div>
+                <div class="skill-line">
+                    <span class="skill-category">Methodologies:</span>
+                    <span class="skill-items">Scrum, Agile, Gestión documental, Soporte técnico y mesa de ayuda, Planificación y evaluación pedagógica (DGE)</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="experience-item">
+                <div class="exp-header">
+                    <span class="exp-role">Desarrollador Full-Stack</span>
+                    <span class="exp-company">— OpenDev</span>
+                </div>
+                <div class="exp-meta">
+                    <span class="exp-period">
+                        05/2022 – Present                    </span>
+                    <span class="exp-location">📍 Argentina</span>
+                </div>
+                <p class="exp-description">Desarrollo full-stack con React y Node.js para sistema de organización de documentación y mensajería orientado a estudios contables y jurídicos. Ingreso en mayo tras terminar en Flexxus.</p>
+                <ul class="achievements">
+                    <li class="achievement">Estructuración de flujos documentales y comunicación para optimizar la gestión administrativa de clientes y profesionales.</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <div class="exp-header">
+                    <span class="exp-role">Desarrollador Full-Stack (Monotributista)</span>
+                    <span class="exp-company">— Flexxus</span>
+                </div>
+                <div class="exp-meta">
+                    <span class="exp-period">
+                        01/2022 – 04/2022                    </span>
+                    <span class="exp-location">📍 Argentina</span>
+                </div>
+                <p class="exp-description">Desarrollo de sistema web de carro de compras utilizando React y Node.js como monotributista.</p>
+                <ul class="achievements">
+                    <li class="achievement">Integración de funcionalidades comerciales y de gestión de pedidos con enfoque práctico.</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <div class="exp-header">
+                    <span class="exp-role">Desarrollador Full-Stack</span>
+                    <span class="exp-company">— Farmacia del Plata (Grupo del Plata Salud)</span>
+                </div>
+                <div class="exp-meta">
+                    <span class="exp-period">
+                        01/2021 – 12/2021                    </span>
+                    <span class="exp-location">📍 Argentina</span>
+                </div>
+                <p class="exp-description">Participación en desarrollo web con PHP (CakePHP) y React sobre entorno Linux.</p>
+                <ul class="achievements">
+                    <li class="achievement">Desarrollo de aplicación móvil para Android en Java / React Native.</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <div class="exp-header">
+                    <span class="exp-role">Desarrollador Full-Stack (Freelance)</span>
+                    <span class="exp-company">— Independiente / Freelance</span>
+                </div>
+                <div class="exp-meta">
+                    <span class="exp-period">
+                        01/2019 – 12/2020                    </span>
+                    <span class="exp-location">📍 Mendoza, Argentina</span>
+                </div>
+                <p class="exp-description">Relevamiento de requerimientos, desarrollo y entrega de soluciones web a medida de forma independiente.</p>
+            </div>
+            <div class="experience-item">
+                <div class="exp-header">
+                    <span class="exp-role">Docente TIC y Algoritmos / Admin. Red Conectar Igualdad (2014-2018)</span>
+                    <span class="exp-company">— Dirección General de Escuelas (DGE) — Mendoza</span>
+                </div>
+                <div class="exp-meta">
+                    <span class="exp-period">
+                        01/2014 – Present                    </span>
+                    <span class="exp-location">📍 Mendoza, Argentina</span>
+                </div>
+                <p class="exp-description">Docente de TIC y Resolución de Problemas y Diseño de Algoritmos en nivel secundario y adultos (CENS). Simultáneamente (2014-2018): Administrador de Red, Soporte Técnico e Infraestructura del Programa Conectar Igualdad en establecimientos educativos de la DGE Mendoza.</p>
+                <ul class="achievements">
+                    <li class="achievement">Docente de TIC y Resolución de Problemas y Diseño de Algoritmos (secundario y CENS).</li>
+                    <li class="achievement">Planificación curricular, material didáctico, evaluación bajo normativa DGE Mendoza.</li>
+                    <li class="achievement">Admin. redes locales, servidores, equipamiento en establecimientos (Conectar Igualdad 2014-2018).</li>
+                    <li class="achievement">Soporte técnico N1/N2, diagnóstico fallas red/hardware, configuración Linux/Windows.</li>
+                    <li class="achievement">Control de acceso a red, administración cuentas/perfiles, inventarios y procedimientos.</li>
+                    <li class="achievement">Formación en pensamiento lógico, resolución de problemas algorítmicos y alfabetización digital.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <div class="edu-degree">Tecnicatura Superior en Análisis de Sistemas y Programación de Sistemas</div>
+                <div class="edu-institution">Instituto de Educación Superior 9-008 Manuel Belgrano</div>
+                <div class="edu-meta">
+                    <span class="edu-period">
+                        03/2016 – 12/2021                    </span>
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="edu-degree">Técnico Universitario en Redes de Datos y Telecomunicaciones</div>
+                <div class="edu-institution">ITU - Instituto Tecnológico Universitario (Universidad Nacional de Cuyo)</div>
+                <div class="edu-meta">
+                    <span class="edu-period">
+                        03/2011 – 12/2015                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Certifications</h2>
+            <div class="certifications-list">
+                <div class="cert-item">
+                    <span class="cert-icon">■</span>
+                    <div class="cert-info">
+                        <div class="cert-name">Next.js App Router Fundamentals</div>
+                        <div class="cert-issuer">Vercel</div>
+                        <div class="cert-date">Issued: 01/2025</div>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">■</span>
+                    <div class="cert-info">
+                        <div class="cert-name">Bullying: Abordaje Relacional - Cohorte 1</div>
+                        <div class="cert-issuer">IPAP / DGE Mendoza</div>
+                        <div class="cert-date">Issued: 01/2026</div>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">■</span>
+                    <div class="cert-info">
+                        <div class="cert-name">JavaScript 2020: Curso desde Principiante hasta Profesional (JSON, Axios, Fetch)</div>
+                        <div class="cert-issuer">Udemy</div>
+                        <div class="cert-date">Issued: 01/2020</div>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">■</span>
+                    <div class="cert-info">
+                        <div class="cert-name">Linux para Principiantes</div>
+                        <div class="cert-issuer">Udemy</div>
+                        <div class="cert-date">Issued: 01/2020</div>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <span class="cert-icon">■</span>
+                    <div class="cert-info">
+                        <div class="cert-name">React JS ¡Desde Cero! Hooks, Redux, Context, Firebase y más</div>
+                        <div class="cert-issuer">Udemy</div>
+                        <div class="cert-date">Issued: 01/2020</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-list">
+                <div class="project-item">
+                    <div class="project-name">Sistema Seguros</div>
+                    <p class="project-description">Sistema desarrollado para una cadena de empresas de seguros orientado a la fidelización de clientes. Arquitectura Node.js MVC con base de datos PostgreSQL como API conectada a frontend en React.js (Bootstrap, Material UI y Metro 4) mediante rutas Express.js, integrando API de WhatsApp y Nodemailer para recordatorios.</p>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">LlakaShop, LlakaTournaments &amp; Suplencias Mendoza</div>
+                    <p class="project-description">Desarrollo de aplicaciones web y SaaS con Next.js, Astro.js, TypeScript, Node.js, MongoDB, PostgreSQL y Clerk (gestión de usuarios/autenticación), además de herramientas de automatización y alertas.</p>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">AtalayaScan y Laboratorio de Redes / Ciberseguridad en Docker</div>
+                    <p class="project-description">Herramienta AtalayaScan para revisión de cabeceras HTTP, certificados SSL/TLS y DNS; laboratorio en Docker con Wazuh SIEM, Kali Linux, Burp Suite, Nmap y prácticas en PortSwigger; entorno de datos con PostgreSQL y JupyterLab.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Languages</h2>
+            <div class="languages-line">
+                <span class="lang-item"><span class="lang-name">Español</span> — <span class="lang-level">Native</span></span>
+                <span class="lang-item"><span class="lang-name">Inglés</span> — <span class="lang-level">B1</span></span>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Generated with CamalJobs · 1.0.0 · 24/11/2026
+        </footer>
+        </main>
+    </div>
+</body>
+</html>

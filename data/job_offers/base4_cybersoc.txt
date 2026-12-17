@@ -1,0 +1,23 @@
+Empresa: BASE4 Security
+
+CyberSOC Analyst
+
+Buenos Aires, Argentina · Remoto · Tiempo completo
+
+Descripción:
+En BASE4 Security nos especializamos en Ciberseguridad, ofreciendo servicios de monitoreo avanzado, gestión de incidentes y respuesta ante amenazas. Con más de 14 años de experiencia, tenemos presencia en América Latina, Estados Unidos y España. Nuestro CyberSOC está certificado en ISO 27001 y 22301, y somos miembros de FIRST. Proporcionamos soluciones personalizadas que van desde pruebas de penetración y evaluación de vulnerabilidades hasta consultorías de ciberseguridad y formación en gestión de identidad digital. Nuestra misión es ayudar a las organizaciones a construir entornos digitales seguros y resilientes, mediante la innovación y un enfoque proactivo en la ciberseguridad.
+
+Objetivos del puesto:
+Como CyberSOC Analyst tu principal desafío será gestionar y analizar con precisión alertas diarias de seguridad, desarrollando el criterio necesario para distinguir amenazas reales de falsos positivos en un entorno de monitoreo constante (24x7).
+
+Responsabilidades:
+- Gestionar y analizar alertas diarias de seguridad.
+- Desarrollar criterio para distinguir amenazas reales de falsos positivos.
+- Operar en un entorno de monitoreo constante (24x7).
+
+Requisitos:
+- Al menos 1 año de experiencia laboral en TI/infraestructura o soporte técnico.
+- Estudiante o graduado de Ingeniería en sistemas o carreras a fines.
+- Proactividad, responsabilidad y compromiso.
+
+Tecnologías: Monitoreo avanzado, gestión de incidentes, respuesta ante amenazas, SOC, SIEM, ISO 27001, ISO 22301, ciberseguridad, monitoreo 24x7, alertas de seguridad, falsos positivos.

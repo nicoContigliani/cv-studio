@@ -1,0 +1,30 @@
+Empresa: SecureTech Solutions
+
+Analista de Seguridad Informática Jr / SOC Analyst
+
+Buenos Aires, Argentina · Híbrido
+
+Descripción:
+Buscamos Analista de Seguridad Informática para unirse a nuestro equipo de SOC (Security Operations Center). Serás responsable de monitoreo de alertas, análisis de incidentes, threat hunting y mejora continua de detecciones.
+
+Responsabilidades:
+- Monitoreo y análisis de alertas de seguridad en SIEM (Wazuh, Splunk, Elastic)
+- Investigación y respuesta a incidentes de seguridad (triage, contención, erradicación)
+- Threat hunting proactivo usando MITRE ATT&CK
+- Análisis de malware estático/dinámico (sandbox, reverse engineering básico)
+- Gestión de vulnerabilidades: escaneo, priorización, remediación
+- Hardening de servidores Linux/Windows y contenedores
+- Colaboración en red team / purple team exercises
+
+Requisitos:
+- Conocimientos sólidos en redes: TCP/IP, DNS, HTTP/HTTPS, TLS/SSL, VPN
+- Experiencia con SIEM: Wazuh, Splunk, Elastic Stack, Graylog
+- Scripting en Python y Bash para automatización
+- Conocimientos de OWASP Top 10, MITRE ATT&CK, NIST CSF
+- Manejo de herramientas: Nmap, Burp Suite, Wireshark, Volatility, YARA
+- Certificaciones valoradas: Security+, CEH, OSCP, GCIH, GCFA
+- Inglés técnico B1+
+
+Tecnologías: Wazuh, Splunk, Elastic, Python, Bash, Docker, Kubernetes, Linux, Windows Server, Nmap, Burp Suite, Wireshark, MITRE ATT&CK, OWASP, TLS, VPN, Firewall, IDS/IPS
+
+Nice to have: Cloud security (AWS GuardDuty, Azure Sentinel), Malware analysis, Threat intelligence, Forense digital, CTF experience

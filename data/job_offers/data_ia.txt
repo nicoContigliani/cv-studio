@@ -1,0 +1,30 @@
+Empresa: Data Analytics / AI Startup
+
+Data Engineer / ML Engineer / Data Scientist
+
+Buenos Aires, Argentina · Híbrido / Remoto
+
+Descripción:
+Buscamos perfil Data para construir pipelines escalables, modelos ML en producción y plataforma de datos. Desde ingestion hasta serving, con foco en calidad, gobernanza y MLOps.
+
+Responsabilidades:
+- Data pipelines: Airflow, Dagster, Prefect, dbt, Spark, Kafka, Flink
+- Data warehouse/lake: Snowflake, BigQuery, Redshift, Delta Lake, Iceberg, S3
+- ML lifecycle: entrenamiento, validación, MLflow, Kubeflow, Vertex AI, SageMaker
+- Feature store: Feast, Tecton, online/offline serving, feature monitoring
+- Data quality: Great Expectations, Soda, data contracts, lineage (DataHub, Amundsen)
+- MLOps: CI/CD para ML, model registry, A/B testing, drift detection, retraining
+- Governance: PII detection, access control, compliance (GDPR, LGPD), data catalog
+
+Requisitos:
+- 3+ años Data Engineering / ML Engineering
+- Python avanzado: pandas, polars, pyarrow, sqlalchemy, fastapi
+- SQL experto: modelado dimensional, optimización, particionado
+- Cloud: AWS (Glue, EMR, Redshift, Sagemaker) o GCP (BigQuery, Vertex AI, Dataflow)
+- Contenedores: Docker, Kubernetes, Airflow en K8s (Astro, Helm)
+- MLOps: MLflow, Kubeflow, Feast, Evidently, model monitoring
+- Inglés B2+, comunicación con stakeholders, data storytelling
+
+Tecnologías: Python, SQL, Airflow, dbt, Spark, Kafka, Snowflake, BigQuery, Delta Lake, MLflow, Kubeflow, Feast, Kubernetes, Docker, AWS/GCP, Great Expectations, DataHub
+
+Nice to have: Rust/Go para data tools, Streaming (Flink, RisingWave), Vector DB (Pinecone, Weaviate, Qdrant), LLM ops (LangChain, LlamaIndex, RAG), Feature stores, Data contracts
